@@ -1,34 +1,57 @@
 # MY WAQIT
 
-AI waqıt hám reje basqarıwshısı. Telegram Mini App túrinde isleydi, keyin Android hám iPhone qosımshasına aylandırıladı.
+Jeńil shıǵın-daramat esabı. Telegram Mini App túrinde isleydi: aylıq kirim hám shıǵınlardı kiritiw, pul qayerge ketkenin kóriw, jıynaw ushın bólek qoyıw.
 
 ## Házirgi jaǵday
 
-**1-basqısh (joba skeleti) tamamlandı:** frontend, backend, bot hám maǵlıwmatlar bazası dúzilisi jaratıldı.
+**1-basqısh (joba skeleti) tamamlandı.** Joba jeńil nusqaǵa ótkerilip atır: AI, reje, eskertiw hám namaz waqıtları alıp taslandı.
 
-Keyingi basqısh: 2-basqısh, UI dizayn.
+Keyingi basqıshlar:
+1. Baza migraciyası (`supabase/migrations/0002_simple_finance.sql`)
+2. Backend endpointleri (kirim/shıǵın qosıw, ay esabatı)
+3. Frontend ekranları (forma, kategoriyalar, esabat)
+
+## Funkciyalar
+
+- Aylıq kirimdi (ayliq hám basqa daramatlar) kiritiw
+- Shıǵın kategoriyaları:
+  - Kúndelikli shıǵınlar
+  - Úy shıǵınları
+  - Kredit tólemi
+  - Toy, mereke hám shaqırıqlar
+  - Basqa
+- Ayliqtan jıynaw/investiciya ushın bólek qoyıw (% yamasa summa)
+- Ay esabatı: qaysı kategoriyaǵa qansha ketti, qansha qaldı
 
 ## Joba dúzilisi
 
 | Papka / fayl | Ne ushın kerek |
 |---|---|
 | `frontend/` | Telegram ishinde ashılatuǵın web qosımsha (React + TypeScript + Vite). Telegram SDK: `@tma.js/sdk`. |
-| `backend/` | Server (Python + FastAPI). Maǵlıwmatlar menen jumıs, AI, eskertiwler. |
-| `backend/app/main.py` | FastAPI kirisiw noqatı. Házir `/api/health` endpointi bar. |
-| `backend/app/api/` | API endpointleri. |
+| `backend/` | Server (Python + FastAPI). |
+| `backend/app/main.py` | FastAPI kirisiw noqatı. `/api/health` endpointi bar. |
+| `backend/app/api/` | API endpointleri (transakciyalar, esabat). |
 | `backend/app/core/` | Sazlamalar, qáwipsizlik (Telegram `initData` tekseriw). |
 | `backend/app/models/`, `schemas/` | Maǵlıwmatlar modelleri hám validaciya. |
-| `backend/app/services/` | Biznes logikası (reje, eskertiw, namaz waqıtları). |
-| `backend/app/ai/` | AI integraciyası. |
-| `backend/app/scheduler/` | Waqıt boyınsha avtomat jumıslar (eskertiwler, kúnlik 08:00 xabarı). |
+| `backend/app/services/` | Esap-kitap logikası (ay jıyındısı, jıynaw bólegi). |
 | `bot/` | Telegram bot (aiogram). `/start` hám Mini App ashıw túymesi. |
 | `supabase/migrations/` | Maǵlıwmatlar bazasınıń SQL migraciyaları. |
-| `supabase/seed.sql` | Baslanǵısh maǵlıwmatlar (házir bos). |
-| `docs/` | Hújjetler. |
-| `.gitignore` | Maxfiy fayllar (`.env`) Git-ke túspewi ushın. |
+| `start.ps1` | Hámmesin bir buyrıq penen iske túsiriw (Windows). |
 | `*/.env.example` | Sazlamalar úlgisi. Haqıyqıy mánisler `.env` faylına jazıladı. |
 
+## Maǵlıwmatlar bazası
+
+- `users`: telegram_id, til, valyuta
+- `transactions`: túri (kirim/shıǵın), kategoriya, summa, sáne, jazıw
+- `settings`: jıynaw procenti, aylıq kredit summası
+
 ## Isletiw (Windows PowerShell)
+
+Hámmesin birden:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File D:\my-waqit\start.ps1
+```
 
 ### Frontend
 
@@ -73,6 +96,6 @@ copy .env.example .env
 - Maǵlıwmatlar bazasında barlıq tablitsalarda RLS qosılǵan, `anon` hám `authenticated` rollerge ruxsat berilmegen. Maǵlıwmatlarǵa tek backend kiredi.
 - Backend Telegram `initData` maǵlıwmatın serverde tekseredi, frontendten kelgen `telegram_id`-ge isenbeydi.
 
-## Tillar
+## Til
 
-Qaraqalpaq, Ózbek hám Rus. Bir paydalanıwshıǵa bir waqıtta bir tilde xabar beriledi.
+Házirshe tek Qaraqalpaq tili. Keyin Ózbek hám Rus tillerin qosıwǵa boladı.
