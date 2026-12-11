@@ -1,51 +1,58 @@
-# MY WAQIT: start everything with one command.
-# Usage (PowerShell):  powershell -ExecutionPolicy Bypass -File D:\my-waqit\start.ps1
-# Steps: stop old processes -> build frontend -> start preview server -> start tunnel
-#        -> write the tunnel URL into bot\.env -> start the bot.
-# The bot token is never printed.
+-- MY WAQIT: jeńil shıǵın-daramat esabı
+-- Qoyıw ornı: supabase/migrations/0002_simple_finance.sql
+-- Eger aldınǵı migraciyada (0001) `users` yamasa basqa tablitsalar bar bolsa,
+-- tómendegi buyrıqlar olardı buzbaydı (if not exists).
 
-$ErrorActionPreference = 'Stop'
-$root = 'D:\my-waqit'
-$cf   = 'C:\Users\z\tools\cloudflared.exe'
-$envFile = Join-Path $root 'bot\.env'
+create extension if not exists pgcrypto;
 
-Write-Host '1/6 Stopping old processes...'
-Get-Process cloudflared -ErrorAction SilentlyContinue | Stop-Process -Force
-Get-NetTCPConnection -LocalPort 5173 -State Listen -ErrorAction SilentlyContinue |
-    ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
-Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
-    Where-Object { $_.CommandLine -like '*my-waqit\bot*main.py*' } |
-    ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+-- Paydalanıwshılar
+create table if not exists public.users (
+  id uuid primary key default gen_random_uuid(),
+  telegram_id bigint not null unique,
+  language text not null default 'kaa',
+  currency text not null default 'UZS',
+  created_at timestamptz not null default now()
+);
 
-Write-Host '2/6 Building frontend...'
-Push-Location (Join-Path $root 'frontend')
-npm run build
-if ($LASTEXITCODE -ne 0) { Pop-Location; throw 'Frontend build failed. Fix the errors above and run again.' }
-Pop-Location
+-- Kirim hám shıǵınlar
+create table if not exists public.transactions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.users(id) on delete cascade,
+  type text not null check (type in ('income', 'expense')),
+  category text not null check (category in (
+    'salary',      -- ayliq
+    'other_income',-- basqa daramat
+    'daily',       -- kúndelikli shıǵınlar
+    'home',        -- úy shıǵınları
+    'credit',      -- kredit tólemi
+    'events',      -- toy, mereke, shaqırıqlar
+    'other'        -- basqa
+  )),
+  amount numeric(14, 2) not null check (amount > 0),
+  note text,
+  occurred_on date not null default current_date,
+  created_at timestamptz not null default now()
+);
 
-Write-Host '3/6 Starting frontend server (127.0.0.1:5173)...'
-Start-Process powershell -ArgumentList '-NoExit','-Command',"cd $root\frontend; npm run preview -- --host 127.0.0.1 --port 5173 --strictPort"
+create index if not exists transactions_user_date_idx
+  on public.transactions (user_id, occurred_on desc);
 
-Write-Host '4/6 Starting tunnel...'
-Start-Process $cf -ArgumentList 'tunnel','--url','http://127.0.0.1:5173','--metrics','127.0.0.1:20241' -WindowStyle Minimized
+-- Sazlamalar: jıynaw hám kredit
+create table if not exists public.settings (
+  user_id uuid primary key references public.users(id) on delete cascade,
+  savings_percent numeric(5, 2) not null default 10
+    check (savings_percent >= 0 and savings_percent <= 100),
+  monthly_credit numeric(14, 2) not null default 0
+    check (monthly_credit >= 0),
+  updated_at timestamptz not null default now()
+);
 
-$hostname = $null
-for ($i = 0; $i -lt 30 -and -not $hostname; $i++) {
-    Start-Sleep -Seconds 2
-    try { $hostname = (Invoke-RestMethod 'http://127.0.0.1:20241/quicktunnel' -TimeoutSec 3).hostname } catch { }
-}
-if (-not $hostname) { throw 'Could not get the tunnel address. Check the tunnel window.' }
+-- Qáwipsizlik: RLS qosıladı, anon hám authenticated rollerge ruxsat joq.
+-- Maǵlıwmatlarǵa tek backend (service role) kiredi.
+alter table public.users enable row level security;
+alter table public.transactions enable row level security;
+alter table public.settings enable row level security;
 
-Write-Host "5/6 Writing WEBAPP_URL: https://$hostname"
-(Get-Content $envFile) -replace '^WEBAPP_URL=.*', "WEBAPP_URL=https://$hostname" | Set-Content $envFile
-
-Write-Host '6/6 Starting bot...'
-Start-Process powershell -ArgumentList '-NoExit','-Command',"cd $root\bot; .\venv\Scripts\python.exe main.py"
-
-Start-Sleep -Seconds 4
-$ok = Test-NetConnection 127.0.0.1 -Port 5173 -InformationLevel Quiet -WarningAction SilentlyContinue
-Write-Host ''
-Write-Host "Frontend server reachable: $ok"
-Write-Host "Public address: https://$hostname"
-Write-Host 'Now open Telegram -> @my_waqit_bot -> send /start -> press the button in the NEW message.'
-Write-Host 'Do not close the opened windows.'
+revoke all on public.users from anon, authenticated;
+revoke all on public.transactions from anon, authenticated;
+revoke all on public.settings from anon, authenticated;
