@@ -13,14 +13,14 @@ Keyingi basqıshlar:
 
 ## Funkciyalar
 
-- Aylıq kirimdi (ayliq hám basqa daramatlar) kiritiw
+- Aylıq kirimdi (aylıq hám basqa daramatlar) kiritiw
 - Shıǵın kategoriyaları:
   - Kúndelikli shıǵınlar
   - Úy shıǵınları
   - Kredit tólemi
   - Toy, mereke hám shaqırıqlar
   - Basqa
-- Ayliqtan jıynaw/investiciya ushın bólek qoyıw (% yamasa summa)
+- Aylıqtan jıynaw/investiciya ushın bólek qoyıw (% yamasa summa)
 - Ay esabatı: qaysı kategoriyaǵa qansha ketti, qansha qaldı
 
 ## Joba dúzilisi
@@ -98,4 +98,24 @@ copy .env.example .env
 
 ## Til
 
-Házirshe tek Qaraqalpaq tili. Keyin Ózbek hám Rus tillerin qosıwǵa boladı.
+Mini App tek **sap Qaraqalpaq tilinde**, eki álipbede: **latın** hám **kirill**. Ózbek, Qazaq, Túrk hám Rus sózleri aralaspaydı.
+
+- Sózlikler: `frontend/src/i18n/kaa-latn.ts` (tiykarǵı) hám `frontend/src/i18n/kaa-cyrl.ts`.
+- Álipbeni almastırıw: `LanguageSwitch` túymesi, saylaw brauzerde saqlanadı.
+- Jańa jazıw qosılsa, aldın latın sózlikke, soń kirill sózlikke de qosıladı.
+
+### Qaraqalpaq tili plagini (Claude Code)
+
+Tekstti durıs jazıw ushın `qaraqalpaq-tili` plagini qosıladı:
+
+```
+/plugin marketplace add alibekembergenovv-byte/qaraqalpaq-tili
+/plugin install qaraqalpaq-tili@qaraqalpaq-tili
+```
+
+Tekseriw hám kirillge ótkeriw (repozitoriydi kóshirgennen soń, Node.js 18+):
+
+```
+node skills/qaraqalpaq-tili/scripts/check.mjs -f frontend/src/i18n/kaa-latn.ts
+node skills/qaraqalpaq-tili/scripts/check.mjs --to-kirill "Qaraqalpaq tili"
+```
