@@ -1,0 +1,11 @@
+{
+  "name": "esaply",
+  "private": true,
+  "type": "module",
+  "description": "ESAPLY: Telegram Mini App, jeńil shıǵın-dáramat esabı",
+  "scripts": {
+    "test": "node --test tests/calc.test.mjs tests/store.test.mjs",
+    "serve": "python -m http.server 8765",
+    "cyrillic": "node tools/make-cyrillic.mjs"
+  }
+}
