@@ -282,6 +282,20 @@ h2 { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spa
 #splash .logo b { color: var(--gold); }
 #splash .by { font-size: 13px; letter-spacing: 3px; color: var(--muted); }
 
+/* tanıstırıw */
+.onb { padding-top: 6px; }
+.onb-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 22px; height: 4px; border-radius: 2px; background: #2a262e; }
+.dots i.on { background: var(--gold); }
+.onb-h { font-size: 28px; line-height: 1.15; margin: 0 0 12px; }
+.onb-p { color: var(--muted); margin: 0 0 16px; line-height: 1.5; }
+.tour b { color: var(--gold-light); }
+.tour p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.cat-hint { margin-top: 10px; }
+.usual { border-color: var(--gold); }
+.btn .unit { color: inherit; opacity: .75; }
+
 </style>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -321,6 +335,10 @@ const latn = {
   cat_events: 'Toy, mereke hám shaqırıqlar',
   cat_growth: 'Jeke rawajlanıw',
   cat_charity: 'Sadaqa hám sıylıq',
+  cat_fuel: 'Benzin hám metan',
+  cat_car: 'Mashina jóndew',
+  cat_repair: 'Úy jóndew',
+  cat_travel: 'Sayaxat hám dem alıw',
   cat_other: 'Basqa',
 
   month_1: 'Yanvar',
@@ -612,6 +630,43 @@ const latn = {
   error_name: 'Atın jazıń (kóbi menen 30–60 belgi).',
   error_too_many: 'Jazıwlar sanı shekten asıp ketti.',
   error_size: 'Maǵlıwmat kólemi shekten asıp ketti.',
+  onb_hello: 'Assalawma áleykum',
+  onb_welcome_text: 'ESAPLY — dáramat hám shıǵınlarıńızdı esaplaytuǵın jeke járdemshińiz. Pulıńız qayerge ketip atırǵanın kóresiz, investiciyaǵa hám jeke rawajlanıwǵa qansha ajıratıw kerekligin bilesiz.',
+  onb_privacy: 'Maǵlıwmatıńızdı tek siz kóresiz: ol sizdiń Telegram akkauntıńızda saqlanadı.',
+  onb_start: 'Baslaymız',
+  onb_next: 'Dawam etiw',
+  onb_skip: 'Ótkiziw',
+  onb_done: 'Tayar, baslaymız',
+  onb_income_title: 'Aylıq dáramatıńız qansha?',
+  onb_income_text: 'Hár ay alatuǵın aylıqtı jazıń. Ol este saqlanadı hám keyingi aylarda bir basıw menen qosıladı.',
+  onb_income_label: 'Aylıq',
+  onb_tour_title: 'Qaysı jerge ne jazıladı',
+  tour_add_t: 'Shıǵın qosıw',
+  tour_add_d: 'Tómendegi «+» túymesin basıń. Mısalı: awqat 25 000 — «Kúndelikli shıǵınlar», elektr tólemi 180 000 — «Úy shıǵınları».',
+  tour_plan_t: 'Bólistiriw',
+  tour_plan_d: 'Bas bette «Bólistiriw»: aylıqtıń qansha bólegi investiciyaǵa, jeke rawajlanıwǵa hám jıynawǵa ketiwi kerekligin kóresiz.',
+  tour_report_t: 'Esabat',
+  tour_report_d: 'Ay hám jıl boyınsha pul qayerge ketkenin, kúnine ortasha shıǵındı kóresiz.',
+  tour_tools_t: 'Qurallar',
+  tour_tools_d: 'Qawipsizlik qorı, qarızdan shıǵıw, maqsetler, ómir balansı hám basqalar.',
+  cat_hint_salary: 'Hár ay alatuǵın aylıq.',
+  cat_hint_other_income: 'Qosımsha dáramat: sıylıq, qosımsha jumıs.',
+  cat_hint_daily: 'Awqat, taksı, shay-kofe, kishi satıp alıwlar.',
+  cat_hint_home: 'Úy haqı, elektr, gaz, suw, internet.',
+  cat_hint_credit: 'Kredit hám bólip tólew tólemleri.',
+  cat_hint_events: 'Toy, tuwılǵan kún, shaqırıwlar, sıylıqlar.',
+  cat_hint_growth: 'Kitap, kurs, oqıw, bilim.',
+  cat_hint_charity: 'Sadaqa, járdem, sıylıq.',
+  cat_hint_fuel: 'Mashinaǵa benzin, metan gazı, dizel.',
+  cat_hint_car: 'Mashinanı jóndew, bólekler, tekseriw.',
+  cat_hint_repair: 'Úydi jóndew: qurılıs materialları, usta haqı.',
+  cat_hint_travel: 'Sayaxat, jol haqı, mehmanxana, dem alıw.',
+  cat_hint_other: 'Basqa kategoriyaǵa kirmegen shıǵınlar.',
+  usual_add: 'Aylıqtı qosıw',
+  usual_hint: 'Bul ayda aylıq kiritilmegen.',
+  settings_usual: 'Aylıq dáramatım',
+  settings_usual_hint: 'Hár ayda bir basıw menen qosıw ushın.',
+  settings_tour: 'Tanıstırıwdı qaytadan kóriw',
 };
 
 return { latn };
@@ -639,6 +694,10 @@ const cyrl = {
   cat_events: 'Той, мереке ҳәм шақырықлар',
   cat_growth: 'Жеке раўажланыў',
   cat_charity: 'Садақа ҳәм сыйлық',
+  cat_fuel: 'Бензин ҳәм метан',
+  cat_car: 'Машина жөндеў',
+  cat_repair: 'Үй жөндеў',
+  cat_travel: 'Саяхат ҳәм дем алыў',
   cat_other: 'Басқа',
   month_1: 'Январ',
   month_2: 'Феврал',
@@ -909,6 +968,43 @@ const cyrl = {
   error_name: 'Атын жазың (көби менен 30–60 белги).',
   error_too_many: 'Жазыўлар саны шектен асып кетти.',
   error_size: 'Мағлыўмат көлеми шектен асып кетти.',
+  onb_hello: 'Ассалаўма әлейкум',
+  onb_welcome_text: 'ЕСАПЛЙ — дәрамат ҳәм шығынларыңызды есаплайтуғын жеке жәрдемшиңиз. Пулыңыз қайерге кетип атырғанын көресиз, инвестицияға ҳәм жеке раўажланыўға қанша ажыратыў кереклигин билесиз.',
+  onb_privacy: 'Мағлыўматыңызды тек сиз көресиз: ол сиздиң Телеграм аккаунтыңызда сақланады.',
+  onb_start: 'Баслаймыз',
+  onb_next: 'Даўам етиў',
+  onb_skip: 'Өткизиў',
+  onb_done: 'Таяр, баслаймыз',
+  onb_income_title: 'Айлық дәраматыңыз қанша?',
+  onb_income_text: 'Ҳәр ай алатуғын айлықты жазың. Ол есте сақланады ҳәм кейинги айларда бир басыў менен қосылады.',
+  onb_income_label: 'Айлық',
+  onb_tour_title: 'Қайсы жерге не жазылады',
+  tour_add_t: 'Шығын қосыў',
+  tour_add_d: 'Төмендеги «+» түймесин басың. Мысалы: аўқат 25 000 — «Күнделикли шығынлар», электр төлеми 180 000 — «Үй шығынлары».',
+  tour_plan_t: 'Бөлистириў',
+  tour_plan_d: 'Бас бетте «Бөлистириў»: айлықтың қанша бөлеги инвестицияға, жеке раўажланыўға ҳәм жыйнаўға кетиўи кереклигин көресиз.',
+  tour_report_t: 'Есабат',
+  tour_report_d: 'Ай ҳәм жыл бойынша пул қайерге кеткенин, күнине орташа шығынды көресиз.',
+  tour_tools_t: 'Қураллар',
+  tour_tools_d: 'Қаўипсизлик қоры, қарыздан шығыў, мақсетлер, өмир балансы ҳәм басқалар.',
+  cat_hint_salary: 'Ҳәр ай алатуғын айлық.',
+  cat_hint_other_income: 'Қосымша дәрамат: сыйлық, қосымша жумыс.',
+  cat_hint_daily: 'Аўқат, таксы, шай-кофе, киши сатып алыўлар.',
+  cat_hint_home: 'Үй ҳақы, электр, газ, суў, интернет.',
+  cat_hint_credit: 'Кредит ҳәм бөлип төлеў төлемлери.',
+  cat_hint_events: 'Той, туўылған күн, шақырыўлар, сыйлықлар.',
+  cat_hint_growth: 'Китап, курс, оқыў, билим.',
+  cat_hint_charity: 'Садақа, жәрдем, сыйлық.',
+  cat_hint_fuel: 'Машинаға бензин, метан газы, дизел.',
+  cat_hint_car: 'Машинаны жөндеў, бөлеклер, тексериў.',
+  cat_hint_repair: 'Үйди жөндеў: қурылыс материаллары, уста ҳақы.',
+  cat_hint_travel: 'Саяхат, жол ҳақы, меҳманхана, дем алыў.',
+  cat_hint_other: 'Басқа категорияға кирмеген шығынлар.',
+  usual_add: 'Айлықты қосыў',
+  usual_hint: 'Бул айда айлық киритилмеген.',
+  settings_usual: 'Айлық дәраматым',
+  settings_usual_hint: 'Ҳәр айда бир басыў менен қосыў ушын.',
+  settings_tour: 'Таныстырыўды қайтадан көриў',
 };
 
 return { cyrl };
@@ -918,7 +1014,7 @@ const __calc = (() => {
 // sol sebepli float qáteleri bolmaydı.
 
 const INCOME_CATS = ['salary', 'other_income'];
-const EXPENSE_CATS = ['daily', 'home', 'credit', 'events', 'growth', 'charity', 'other'];
+const EXPENSE_CATS = ['daily', 'home', 'credit', 'events', 'growth', 'charity', 'fuel', 'car', 'repair', 'travel', 'other'];
 const MAX_NOTE = 200;
 const MAX_INT_DIGITS = 12; // numeric(14,2)
 
@@ -1056,6 +1152,7 @@ function monthlyReport(txs, settings, month) {
 
 const DEFAULT_SETTINGS = Object.freeze({
   savingsMode: 'percent', savingsPercent: '10', savingsAmount: '0', monthlyCredit: '0', script: 'latn', plan: null,
+  usualIncome: '0', onboarded: false,
 });
 
 function validateSettings(s) {
@@ -1066,6 +1163,8 @@ function validateSettings(s) {
   if (parseAmount(s.monthlyCredit, { allowZero: true }) === null) errors.push('error_credit');
   if (!['latn', 'cyrl'].includes(s.script)) errors.push('error_generic');
   if (s.plan !== null && s.plan !== undefined) errors.push(...validatePlan(s.plan));
+  if (parseAmount(s.usualIncome, { allowZero: true }) === null) errors.push('error_amount_zero');
+  if (typeof s.onboarded !== 'boolean') errors.push('error_generic');
   return errors;
 }
 
@@ -1083,7 +1182,8 @@ const PLAN_PRESETS = {
 const PRESET_NAMES = ['family', 'r503020', 'r702010', 'custom'];
 /** Shıǵın kategoriyası qaysı bólimge tiyisli. */
 const BUCKET_OF = {
-  daily: 'needs', home: 'needs', credit: 'debt', events: 'life', growth: 'growth', charity: 'life', other: 'life',
+  daily: 'needs', home: 'needs', credit: 'debt', events: 'life', growth: 'growth', charity: 'life',
+  fuel: 'needs', car: 'needs', repair: 'needs', travel: 'life', other: 'life',
 };
 const DEBT_LIMIT_PCT10 = 300n; // dáramattıń 30 % ı
 
@@ -1647,6 +1747,10 @@ const state = {
   toolErrors: [],
   plan: null,
   planErrors: [],
+  onb: null,
+  replay: false,
+  onbErrors: [],
+  onbAmount: '',
 };
 
 const TOOL_LIST = ['level', 'reserve', 'debt', 'child', 'freedom', 'goals', 'wheel'];
@@ -1746,6 +1850,7 @@ function viewHome() {
       </section>
     </div>
     ${r.negative ? `<div class="warn" role="alert">${esc(t('report_negative_warning'))}</div>` : ''}
+    ${usualBlock()}
     ${paceBlock(r)}
     ${homePlanCards()}
     <div class="quick">
@@ -1831,6 +1936,7 @@ function viewAdd() {
         <div class="field">
           <span class="legend" id="lg-cat">${esc(t('field_category'))}</span>
           <div class="chips" role="group" aria-labelledby="lg-cat">${chips}</div>
+          <p class="sub cat-hint" data-testid="cat-hint">${esc(t('cat_hint_' + f.category))}</p>
         </div>
         <div class="field">
           <label for="f-date">${esc(t('field_date'))}</label>
@@ -1997,6 +2103,17 @@ function viewSettings() {
     <button class="panel card" data-act="go-savings">
       <div class="rep-row"><span>${esc(t('savings_open'))}</span><b>${esc(sv)}</b></div>
     </button>
+    <h2>${esc(t('settings_usual'))}</h2>
+    <form id="usualform" class="panel" novalidate>
+      <div class="field">
+        <label for="s-usual">${esc(t('settings_usual'))} (${esc(t('currency_code'))})</label>
+        <input id="s-usual" type="text" inputmode="decimal" autocomplete="off" value="${esc(s.usualIncome)}">
+        <p class="sub">${esc(t('settings_usual_hint'))}</p>
+        ${errList(state.creditErrors)}
+      </div>
+      <button type="submit" class="btn block" ${state.busy ? 'disabled' : ''}>${esc(t('btn_save'))}</button>
+    </form>
+    <button type="button" class="btn secondary block" data-act="onb-replay" style="margin-top:12px">${esc(t('settings_tour'))}</button>
     <h2>${esc(t('settings_monthly_credit'))}</h2>
     <form id="creditform" class="panel" novalidate>
       <div class="field">
@@ -2331,6 +2448,91 @@ async function saveTool(partial, { quiet = false } = {}) {
   } catch { state.busy = false; state.toolErrors = ['error_storage']; render(); return false; }
 }
 
+/* ---------------- tanıstırıw (birinshi kirgende) ---------------- */
+
+const needsOnboarding = () => state.onb !== 'off'
+  && (typeof state.onb === 'number' || (!store.settings.onboarded && store.allTx().length === 0));
+const userName = () => {
+  const n = tg?.initDataUnsafe?.user?.first_name;
+  return typeof n === 'string' ? n.slice(0, 30) : '';
+};
+
+function viewOnboarding() {
+  const step = state.onb ?? 0;
+  const dots = [0, 1, 2].map((i) => `<i class="${i === step ? 'on' : ''}"></i>`).join('');
+  const skip = `<button type="button" class="btn secondary small onb-skip" data-act="onb-skip">${esc(t('onb_skip'))}</button>`;
+  let body = '';
+  if (step === 0) {
+    const name = userName();
+    body = `
+      <h1 class="onb-h" data-testid="onb-hello">${esc(t('onb_hello'))}${name ? ', ' + esc(name) : ''}!</h1>
+      <p class="onb-p">${esc(t('onb_welcome_text'))}</p>
+      <div class="note-box">${esc(t('onb_privacy'))}</div>
+      <button type="button" class="btn block" data-act="onb-next">${esc(t('onb_start'))}</button>`;
+  } else if (step === 1) {
+    body = `
+      <h1 class="onb-h">${esc(t('onb_income_title'))}</h1>
+      <p class="onb-p">${esc(t('onb_income_text'))}</p>
+      <form id="onbform" novalidate>
+        <section class="panel">
+          <div class="field"><label for="onb-amount">${esc(t('onb_income_label'))} (${esc(t('currency_code'))})</label>
+          <input id="onb-amount" class="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="5 000 000" value="${esc(state.onbAmount)}"></div>
+          ${errList(state.onbErrors)}
+        </section>
+        <button type="submit" class="btn block" ${state.busy ? 'disabled' : ''}>${esc(t('onb_next'))}</button>
+      </form>`;
+  } else {
+    const card = (k) => `<div class="panel tour"><b>${esc(t('tour_' + k + '_t'))}</b><p>${esc(t('tour_' + k + '_d'))}</p></div>`;
+    body = `
+      <h1 class="onb-h">${esc(t('onb_tour_title'))}</h1>
+      ${['add', 'plan', 'report', 'tools'].map(card).join('')}
+      <button type="button" class="btn block" data-act="onb-finish" data-testid="onb-finish">${esc(t('onb_done'))}</button>`;
+  }
+  return `<div class="onb"><div class="onb-top"><div class="dots">${dots}</div>${skip}</div>${body}</div>`;
+}
+
+async function finishOnboarding() {
+  state.onb = 'off';
+  state.replay = false;
+  try { await store.saveSettings({ onboarded: true }); } catch { /* keyingi jolı qaytadan soraydı */ }
+  go('home');
+}
+
+async function submitOnbIncome() {
+  if (state.busy) return;
+  const cents = parseAmount(state.onbAmount);
+  if (cents === null) { state.onbErrors = ['error_amount']; render(); return; }
+  state.busy = true;
+  try {
+    const amount = centsToString(cents);
+    const res = await store.addTx({ type: 'income', category: 'salary', amount, date: todayTashkent(), note: '' });
+    if (res.errors) { state.busy = false; state.onbErrors = res.errors; render(); return; }
+    await store.saveSettings({ usualIncome: amount });
+    state.busy = false; state.onbErrors = []; state.onb = 2; render();
+  } catch { state.busy = false; state.onbErrors = ['error_storage']; render(); }
+}
+
+async function addUsualIncome() {
+  if (state.busy) return;
+  state.busy = true;
+  try {
+    const res = await store.addTx({ type: 'income', category: 'salary', amount: store.settings.usualIncome, date: todayTashkent(), note: '' });
+    state.busy = false;
+    if (res.errors) { toast(t(res.errors[0]), true); return; }
+    state.month = monthOf(todayTashkent());
+    toast(t('saved')); render();
+  } catch { state.busy = false; toast(t('error_storage'), true); }
+}
+
+function usualBlock() {
+  const usual = A0(store.settings.usualIncome);
+  const cur = monthOf(todayTashkent());
+  if (usual === 0n || state.month !== cur || report().income > 0n) return '';
+  return `<section class="panel usual" data-testid="usual">
+    <p class="sub" style="margin:0 0 8px">${esc(t('usual_hint'))}</p>
+    <button type="button" class="btn block" data-act="usual-add">${esc(t('usual_add'))}: ${money(usual)}</button></section>`;
+}
+
 function viewError() {
   return `<div class="panel empty" style="margin-top:30vh"><b>${esc(t('error_load'))}</b>
     <button class="btn" data-act="retry-load" style="margin-top:12px">${esc(t('btn_retry'))}</button></div>`;
@@ -2364,6 +2566,12 @@ function bgClass() {
 
 function render() {
   document.body.className = bgClass();
+  if (!state.loadError && store && needsOnboarding()) {
+    if (state.onb === null) state.onb = 0;
+    $('#app').innerHTML = viewOnboarding();
+    $('#nav').innerHTML = '';
+    return;
+  }
   const views = { home: viewHome, ops: viewOps, add: viewAdd, savings: viewSavings, report: viewReport, settings: viewSettings, plan: viewPlan, tools: viewTools, tool: viewTool };
   $('#app').innerHTML = state.loadError ? viewError() : views[state.view]();
   if (state.loadError) { $('#nav').innerHTML = ''; return; }
@@ -2448,6 +2656,19 @@ async function saveCredit() {
   } catch { state.busy = false; state.creditErrors = ['error_storage']; render(); }
 }
 
+async function saveUsual() {
+  if (state.busy) return;
+  const v = $('#s-usual').value.trim() || '0';
+  state.busy = true;
+  try {
+    const res = await store.saveSettings({ usualIncome: canonAmt(v) });
+    state.busy = false;
+    if (res.errors) { state.creditErrors = res.errors; render(); return; }
+    state.creditErrors = [];
+    toast(t('saved')); render();
+  } catch { state.busy = false; state.creditErrors = ['error_storage']; render(); }
+}
+
 async function setScript(s) {
   if (store.settings.script === s) return;
   try {
@@ -2527,6 +2748,10 @@ document.addEventListener('click', (e) => {
     case 'cancel-edit': state.form = null; go('ops'); break;
     case 'sv-mode': state.savings.mode = el.dataset.m; state.savingsErrors = []; render(); break;
     case 'script': setScript(el.dataset.s); break;
+    case 'onb-next': state.onb = (state.onb ?? 0) + (state.replay && state.onb === 0 ? 2 : 1); render(); window.scrollTo(0, 0); break;
+    case 'onb-skip': case 'onb-finish': finishOnboarding(); break;
+    case 'onb-replay': state.onb = 0; state.replay = true; state.view = 'home'; render(); window.scrollTo(0, 0); break;
+    case 'usual-add': addUsualIncome(); break;
     case 'period': state.period = el.dataset.p; render(); break;
     case 'year-prev': state.year -= 1; render(); break;
     case 'year-next': state.year += 1; render(); break;
@@ -2566,6 +2791,7 @@ document.addEventListener('input', (e) => {
   if (id === 'f-amount') state.form.amount = e.target.value;
   else if (id === 'f-date') state.form.date = e.target.value;
   else if (id === 'f-note') state.form.note = e.target.value;
+  else if (id === 'onb-amount') state.onbAmount = e.target.value;
   else if (e.target.dataset.pk) {
     state.plan.pcts[e.target.dataset.pk] = e.target.value; state.plan.preset = 'custom';
     const box = $('#plan-preview'); if (box) box.innerHTML = planPreviewHtml();
@@ -2589,6 +2815,8 @@ document.addEventListener('submit', (e) => {
   else if (e.target.id === 'svform') saveSavings();
   else if (e.target.id === 'creditform') saveCredit();
   else if (e.target.id === 'planform') savePlan();
+  else if (e.target.id === 'onbform') submitOnbIncome();
+  else if (e.target.id === 'usualform') saveUsual();
   else if (e.target.id === 'toolform') { const b = toolBody[state.tool]; if (b.save) saveTool(b.save()); }
 });
 
