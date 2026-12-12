@@ -15,7 +15,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
-WEBAPP_URL = os.getenv("WEBAPP_URL", "https://nurkelzhanov-hue.github.io/MY-WAQIT/").strip()
+WEBAPP_URL = os.getenv("WEBAPP_URL", "https://nurkelzhanov-hue.github.io/ESAPLY/").strip()
 
 # Eki álipbe bólek qatarlarda turadı; bir gáp ishinde aralaspaydı.
 TEXT = (

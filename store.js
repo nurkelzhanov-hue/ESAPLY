@@ -2,11 +2,12 @@
 // Telegram ishinde: Telegram CloudStorage (paydalanıwshıǵa baylanıslı, qurılmalar arasında sinxron).
 // Basqa jerde (brauzer): localStorage; ol da bolmasa tek yad (memory).
 // Maǵlıwmat ay boyınsha bólekke bólinip saqlanadı (CloudStorage mánisi <= 4096 belgi).
-import { DEFAULT_SETTINGS, validateTx, validateSettings, monthOf } from './calc.js';
+import { DEFAULT_SETTINGS, DEFAULT_TOOLS, validateTx, validateSettings, validateTools, monthOf } from './calc.js';
 
 const CHUNK = 3500;
 const SETTINGS_KEY = 'settings';
 const INDEX_KEY = 'idx';
+const TOOLS_KEY = 'tools';
 const chunkKey = (m, i) => `m_${m}_${i}`;
 const countKey = (m) => `mc_${m}`;
 
@@ -87,13 +88,15 @@ export class Store {
     this.months = new Map();   // 'YYYY-MM' -> tx[]
     this.counts = new Map();   // 'YYYY-MM' -> saqlanǵan chunk sanı
     this.settings = { ...DEFAULT_SETTINGS };
+    this.tools = structuredClone(DEFAULT_TOOLS);
     this.queue = Promise.resolve();
     this.loadWarnings = 0;
   }
 
   async load() {
-    const first = await this.backend.getMany([SETTINGS_KEY, INDEX_KEY]);
+    const first = await this.backend.getMany([SETTINGS_KEY, INDEX_KEY, TOOLS_KEY]);
     this.settings = this.#parseSettings(first[SETTINGS_KEY]);
+    this.tools = this.#parseTools(first[TOOLS_KEY]);
     let months = [];
     try { months = JSON.parse(first[INDEX_KEY] || '[]'); } catch { this.loadWarnings++; }
     months = Array.isArray(months) ? months.filter((m) => /^\d{4}-\d{2}$/.test(m)) : [];
@@ -126,6 +129,14 @@ export class Store {
       const s = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
       return validateSettings(s).length ? { ...DEFAULT_SETTINGS } : s;
     } catch { this.loadWarnings++; return { ...DEFAULT_SETTINGS }; }
+  }
+
+  #parseTools(raw) {
+    if (!raw) return structuredClone(DEFAULT_TOOLS);
+    try {
+      const t = { ...structuredClone(DEFAULT_TOOLS), ...JSON.parse(raw) };
+      return validateTools(t).errors.length ? structuredClone(DEFAULT_TOOLS) : t;
+    } catch { this.loadWarnings++; return structuredClone(DEFAULT_TOOLS); }
   }
 
   allTx() {
@@ -231,6 +242,19 @@ export class Store {
       this.settings = merged;
       try { await this.backend.set(SETTINGS_KEY, JSON.stringify(merged)); } catch (e) { this.settings = prev; throw e; }
       return { settings: merged };
+    });
+  }
+
+  /** Qurallar maǵlıwmatın (qor, qarız, maqsetler...) bólekshe saqlaydı. */
+  saveTools(next) {
+    const merged = { ...this.tools, ...next };
+    const { errors } = validateTools(merged);
+    if (errors.length) return Promise.resolve({ errors });
+    return this.#enqueue(async () => {
+      const prev = this.tools;
+      this.tools = merged;
+      try { await this.backend.set(TOOLS_KEY, JSON.stringify(merged)); } catch (e) { this.tools = prev; throw e; }
+      return { tools: merged };
     });
   }
 }
