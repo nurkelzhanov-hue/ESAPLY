@@ -300,6 +300,14 @@ h2 { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spa
 #splash { background: #010000; }
 #splash img { width: min(86vw, 414px); height: auto; image-rendering: auto; }
 
+/* til saylaw (bayraqlar) */
+.langs { display: flex; gap: 8px; margin-bottom: 14px; }
+.lang { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 6px 8px;
+  border-radius: 12px; border: 1px solid var(--panel-border); background: #100e12; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+.lang[aria-pressed="true"] { border-color: var(--gold); background: rgba(227, 179, 65, .12); font-weight: 650; }
+.flag { width: 26px; height: 18px; flex: none; border-radius: 3px; overflow: hidden; display: inline-flex; box-shadow: 0 0 0 1px rgba(255, 255, 255, .15); }
+.flag svg { width: 100%; height: 100%; display: block; }
+
 </style>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -826,7 +834,7 @@ const cyrl = {
   col_income: 'Дәрамат',
   col_expense: 'Шығын',
   col_left: 'Қалдық',
-  col_unit_note: 'Суммалар УЗС есабында',
+  col_unit_note: 'Суммалар UZS есабында',
   daily_title: 'Күнлер бойынша шығын',
   daily_avg: 'Күнине орташа шығын',
   daily_top: 'Ең көп шығын күни',
@@ -986,7 +994,7 @@ const cyrl = {
   error_too_many: 'Жазыўлар саны шектен асып кетти.',
   error_size: 'Мағлыўмат көлеми шектен асып кетти.',
   onb_hello: 'Ассалаўма әлейкум',
-  onb_welcome_text: 'ЕСАПЛЙ — дәрамат ҳәм шығынларыңызды есаплайтуғын жеке жәрдемшиңиз. Пулыңыз қайсы жерге кетип атырғанын көресиз, инвестицияға ҳәм жеке раўажланыўға қанша ажыратыў кереклигин билесиз.',
+  onb_welcome_text: 'ESAPLY — дәрамат ҳәм шығынларыңызды есаплайтуғын жеке жәрдемшиңиз. Пулыңыз қайсы жерге кетип атырғанын көресиз, инвестицияға ҳәм жеке раўажланыўға қанша ажыратыў кереклигин билесиз.',
   onb_privacy: 'Мағлыўматыңызды тек сиз көресиз: ол сиздиң Телеграм аккаунтыңызда сақланады.',
   onb_start: 'Баслаймыз',
   onb_next: 'Даўам етиў',
@@ -1022,9 +1030,9 @@ const cyrl = {
   settings_usual: 'Айлық дәраматым',
   settings_usual_hint: 'Ҳәр айда бир басыў менен қосыў ушын.',
   settings_tour: 'Таныстырыўды қайтадан көриў',
-  settings_export: 'ЦСВ ге экспорт',
-  export_hint: 'Барлық жазыўларды файл ретинде алыў ямаса көширип алыў (Ехцел, Гоогле Шеетс ушын).',
-  export_make: 'ЦСВ таярлаў',
+  settings_export: 'CSV ге экспорт',
+  export_hint: 'Барлық жазыўларды файл ретинде алыў ямаса көширип алыў (Excel, Google Sheets ушын).',
+  export_make: 'CSV таярлаў',
   export_download: 'Жүклеп алыў',
   export_copy: 'Көширип алыў',
   export_copied: 'Көширилди',
@@ -1037,6 +1045,758 @@ const cyrl = {
 };
 
 return { cyrl };
+})();
+const __ru = (() => {
+// Русский язык. Ключи те же, что в kaa-latn.js (проверяет tests/i18n.test.mjs).
+const ru = {
+  appName: 'ESAPLY',
+  splash_signature: 'BY NUR.KELJANOV',
+  currency_code: 'UZS',
+
+  nav_home: 'Главная',
+  nav_operations: 'Операции',
+  nav_add: 'Добавить',
+  nav_report: 'Отчёт',
+  nav_settings: 'Настройки',
+  nav_back: 'Назад',
+
+  type_all: 'Все',
+  type_income: 'Доход',
+  type_expense: 'Расход',
+
+  cat_salary: 'Зарплата',
+  cat_other_income: 'Прочий доход',
+  cat_daily: 'Повседневные расходы',
+  cat_home: 'Расходы на дом',
+  cat_credit: 'Платёж по кредиту',
+  cat_events: 'Свадьбы, праздники, приглашения',
+  cat_growth: 'Саморазвитие',
+  cat_charity: 'Благотворительность и подарки',
+  cat_fuel: 'Бензин и метан',
+  cat_car: 'Ремонт машины',
+  cat_repair: 'Ремонт дома',
+  cat_travel: 'Путешествия и отдых',
+  cat_other: 'Прочее',
+
+  month_1: 'Январь',
+  month_2: 'Февраль',
+  month_3: 'Март',
+  month_4: 'Апрель',
+  month_5: 'Май',
+  month_6: 'Июнь',
+  month_7: 'Июль',
+  month_8: 'Август',
+  month_9: 'Сентябрь',
+  month_10: 'Октябрь',
+  month_11: 'Ноябрь',
+  month_12: 'Декабрь',
+  month_prev: 'Предыдущий месяц',
+  month_next: 'Следующий месяц',
+
+  dash_total_balance: 'Общий баланс',
+  dash_balance_hint: 'Доход − расход − накопления',
+  dash_month_income: 'Доход за месяц',
+  dash_month_expense: 'Расход за месяц',
+  dash_savings: 'Отложено на накопления',
+  dash_credit: 'Платёж по кредиту',
+  quick_add_income: 'Добавить доход',
+  quick_add_expense: 'Добавить расход',
+  quick_view_report: 'Смотреть отчёт',
+
+  add_income_title: 'Добавить доход',
+  add_expense_title: 'Добавить расход',
+  edit_title: 'Изменить запись',
+  field_amount: 'Сумма',
+  field_date: 'Дата',
+  field_category: 'Категория',
+  field_note: 'Заметка',
+  note_placeholder: 'Заметка (необязательно)',
+
+  btn_save: 'Сохранить',
+  btn_cancel: 'Отмена',
+  btn_edit: 'Изменить',
+  btn_delete: 'Удалить',
+  btn_retry: 'Повторить',
+  confirm_delete_title: 'Удалить запись',
+  confirm_delete: 'Удалить эту запись?',
+
+  ops_title: 'Операции',
+
+  savings_title: 'Накопления',
+  savings_mode: 'Режим',
+  savings_percent: 'Процент',
+  savings_fixed: 'Фиксированная сумма',
+  savings_percent_label: 'Процент (0–100)',
+  savings_amount_label: 'Сумма в месяц',
+  savings_calculated: 'Сумма к откладыванию в месяц',
+  savings_based_on: 'Рассчитано от дохода выбранного месяца',
+  savings_note: 'Это расчётная сумма, а не реальный перевод на банковский счёт.',
+  savings_warning: 'Сумма к откладыванию больше дохода. В отчёте берётся только сумма дохода.',
+  savings_open: 'Настроить накопления',
+
+  report_title: 'Отчёт за месяц',
+  report_income: 'Доход',
+  report_expense: 'Расход',
+  report_credit_paid: 'Выплачено по кредиту',
+  report_credit_plan: 'Запланированный кредит',
+  report_savings: 'Отложено на накопления',
+  report_left: 'Остаток',
+  report_by_category: 'Расходы по категориям',
+  report_negative_warning: 'Расходы и накопления больше дохода: остаток отрицательный.',
+
+  settings_title: 'Настройки',
+  settings_language: 'Язык',
+  settings_language_value: 'Русский',
+  settings_script: 'Алфавит',
+  settings_currency: 'Валюта',
+  settings_savings: 'Накопления',
+  settings_monthly_credit: 'Плановый платёж по кредиту в месяц',
+  settings_credit_hint: 'Это только план. Реальные платежи добавляются в категорию «Платёж по кредиту».',
+  lang_latn: 'Латиница',
+  lang_cyrl: 'Кириллица',
+  storage_local: 'Вне Telegram: данные хранятся в этом браузере.',
+
+  empty_title: 'В этом месяце записей нет',
+  empty_hint: 'Добавьте доход или расход.',
+  loading: 'Загрузка...',
+  saved: 'Сохранено',
+  deleted: 'Удалено',
+  error_generic: 'Произошла ошибка. Попробуйте ещё раз.',
+  error_storage: 'Данные не сохранились. Попробуйте ещё раз.',
+  error_load: 'Не удалось загрузить данные.',
+  error_amount: 'Сумма должна быть больше нуля.',
+  error_amount_zero: 'Сумма должна быть не меньше 0.',
+  error_date: 'Введите дату правильно.',
+  error_category: 'Выберите категорию.',
+  error_note: 'Заметка не должна быть длиннее 200 символов.',
+  error_percent: 'Процент должен быть от 0 до 100.',
+  error_credit: 'Сумма кредита должна быть не меньше 0.',
+
+  home_plan: 'Распределение',
+  home_plan_hint: 'Как делится доход',
+  home_tools: 'Инструменты',
+  home_tools_hint: 'Резерв, долги, цели',
+  home_invest: 'Отложено на инвестиции',
+  home_growth: 'На саморазвитие',
+  home_growth_fact: 'Расход',
+
+  report_period_month: 'Месяц',
+  report_period_year: 'Год',
+  year_title: 'Отчёт за год',
+  year_prev: 'Предыдущий год',
+  year_next: 'Следующий год',
+  year_income: 'Доход за год',
+  year_expense: 'Расход за год',
+  year_savings: 'Отложено на накопления',
+  year_left: 'Остаток за год',
+  year_avg: 'Средний расход в месяц',
+  year_top: 'Месяц с наибольшим расходом',
+  year_months: 'По месяцам',
+  year_buckets: 'Расходы по разделам',
+  year_empty: 'В этом году записей нет',
+  col_month: 'Месяц',
+  col_income: 'Доход',
+  col_expense: 'Расход',
+  col_left: 'Остаток',
+  col_unit_note: 'Суммы в UZS',
+
+  daily_title: 'Расходы по дням',
+  daily_avg: 'Средний расход в день',
+  daily_top: 'День с наибольшим расходом',
+  daily_year: 'При таком темпе повседневные расходы за год',
+  daily_hint: 'Мелкие повседневные траты часто незаметны. Записывайте их.',
+
+  plan_title: 'Распределение дохода',
+  plan_intro: 'Разделите доход на части и посмотрите, сколько нужно выделить на каждую.',
+  preset_family: '4 счёта (семья)',
+  preset_r503020: '50-30-20',
+  preset_r702010: '70-20-10',
+  preset_custom: 'Свои проценты',
+  preset_family_hint: 'Накопления 10, обязательные 50, долги до 20, развитие 10, жизнь 10 процентов.',
+  preset_r503020_hint: '50 процентов нужное, 30 процентов желания, 20 процентов накопления.',
+  preset_r702010_hint: '70 процентов расходы, 20 процентов накопления и инвестиции, 10 процентов благотворительность и общество.',
+  preset_custom_hint: 'Впишите проценты сами. Сумма должна быть 100.',
+  bucket_save: 'Накопления и резерв',
+  bucket_invest: 'Инвестиции',
+  bucket_needs: 'Обязательные расходы',
+  bucket_debt: 'Платежи по долгам',
+  bucket_growth: 'Саморазвитие',
+  bucket_life: 'Жизнь и благотворительность',
+  bucket_save_hint: 'Откладывается первым, а не из остатка.',
+  bucket_invest_hint: 'Для долгосрочного роста.',
+  bucket_needs_hint: 'Дом, еда, транспорт и платежи.',
+  bucket_debt_hint: 'Не более 30 процентов дохода.',
+  bucket_growth_hint: 'Знания, книги, курсы, учёба детей.',
+  bucket_life_hint: 'Отдых, подарки, праздники, благотворительность.',
+  plan_col_plan: 'План',
+  plan_col_fact: 'Факт',
+  plan_sum: 'Сумма процентов',
+  plan_over: 'Больше плана',
+  plan_inside: 'В рамках плана',
+  plan_income_base: 'Доход за выбранный месяц',
+  plan_empty: 'В этом месяце нет дохода. Добавьте доход, чтобы увидеть суммы.',
+  plan_debt_warn: 'Платежи по долгам больше 30 процентов дохода. Не берите новых долгов.',
+  plan_note: 'Суммы накоплений и инвестиций откладываются в расчёте и вычитаются из остатка. При сохранении процент накоплений (накопления + инвестиции) обновится.',
+  error_plan_sum: 'Сумма процентов должна быть 100.',
+
+  tools_title: 'Инструменты',
+  tools_back: 'Назад к инструментам',
+  tool_level: 'Ваш финансовый уровень',
+  tool_level_hint: 'Пирамида из 7 ступеней',
+  tool_reserve: 'Резервный фонд',
+  tool_reserve_hint: 'Запас на 1, 3 и 6 месяцев',
+  tool_debt: 'План выхода из долгов',
+  tool_debt_hint: 'За сколько месяцев погасите',
+  tool_child: 'Будущее детей',
+  tool_child_hint: 'Учёба, дом, свадьба',
+  tool_freedom: 'Число свободы',
+  tool_freedom_hint: 'Какой нужен капитал',
+  tool_goals: 'Мои цели',
+  tool_goals_hint: 'Мечты и планы',
+  tool_wheel: 'Колесо баланса',
+  tool_wheel_hint: 'Оценка по 8 сферам',
+  unit_month: 'мес.',
+  unit_day: 'дн.',
+  pace_spent: 'Потрачено от дохода',
+  pace_per_day: 'Можно тратить в день',
+  unit_year: 'лет',
+
+  level_note: 'Это приблизительная оценка по вашим записям, резерву, долгам и пассивному доходу.',
+  level_current: 'Текущая ступень',
+  level_nodata: 'Чтобы определить ступень, введите доходы и расходы этого месяца.',
+  level_1: 'Долги',
+  level_2: 'Безопасность',
+  level_3: 'Стабильность',
+  level_4: 'Комфорт',
+  level_5: 'Благополучие',
+  level_6: 'Независимость',
+  level_7: 'Свобода',
+  level_1_tip: 'Расходы больше дохода или платежи по долгам выше 30 процентов. Составьте список долгов, сократите расходы, увеличьте доход.',
+  level_2_tip: 'Откладывайте 10–20 процентов дохода на отдельный счёт и создайте резерв на 3 месяца обязательных расходов.',
+  level_3_tip: 'Доведите накопления минимум до 10 процентов дохода и регулярно ведите ежемесячный отчёт.',
+  level_4_tip: 'Тратьте на отдых, здоровье и образование без напряжения. Начните инвестировать, создавайте пассивный доход.',
+  level_5_tip: 'Копите капитал и доведите пассивный доход до уровня обязательных расходов.',
+  level_6_tip: 'Пассивный доход покрывает обязательные расходы. Теперь стремитесь покрыть все расходы.',
+  level_7_tip: 'Пассивный доход покрывает все расходы. Живите свободно ради своих целей.',
+
+  reserve_needs: 'Обязательные расходы в месяц',
+  reserve_saved: 'Накоплено сейчас',
+  reserve_from_month: 'Взять из расходов этого месяца',
+  reserve_covered: 'На сколько месяцев хватит резерва',
+  reserve_target: 'Цель',
+  reserve_reached: 'Достигнуто',
+  reserve_remaining: 'До следующей цели',
+  reserve_done: 'Все три ступени выполнены.',
+  reserve_progress: 'До шести месяцев',
+  reserve_tip: 'Откройте отдельную карту или счёт и переведите первую сумму сегодня.',
+
+  debt_list: 'Мои долги',
+  debt_add: 'Добавить долг',
+  debt_name: 'Название (например: банк)',
+  debt_amount: 'Остаток долга',
+  debt_rate: 'Годовой процент',
+  debt_monthly: 'Платёж в месяц',
+  debt_extra: 'Дополнительная сумма в месяц',
+  debt_method: 'Способ погашения',
+  debt_snowball: 'Сначала самый маленький',
+  debt_avalanche: 'Сначала с высоким процентом',
+  debt_total: 'Всего долгов',
+  debt_total_monthly: 'Сумма платежей в месяц',
+  debt_share: 'Доля от дохода',
+  debt_free_in: 'Освобождение от долгов',
+  debt_never: 'При таком платеже долг не погасится. Увеличьте платёж.',
+  debt_interest: 'Всего процентов к уплате',
+  debt_saving: 'Дополнительный платёж экономит на процентах',
+  debt_order: 'Порядок погашения',
+  debt_empty: 'Долги не добавлены',
+  debt_rules: 'Правила: платежи по долгам не более 30 процентов дохода. Перед крупной покупкой подождите 48 часов. Не покупайте в новый кредит или рассрочку.',
+  debt_min_only: 'Только с минимальными платежами',
+
+  child_sum: 'Нужная сумма',
+  child_years: 'Через сколько лет',
+  child_monthly: 'Откладывать в месяц',
+  child_months: 'Число месяцев',
+  child_formula: 'Сумма ÷ число месяцев = ежемесячные накопления',
+  child_hint: 'На учёбу, дом или свадьбу.',
+
+  freedom_expense: 'Ваши расходы в месяц',
+  freedom_passive: 'Пассивный доход в месяц',
+  freedom_yield: 'Годовая доходность, %',
+  freedom_capital: 'Нужный капитал',
+  freedom_rule: 'Правило 4 процентов (годовой расход x 25)',
+  freedom_share: 'Пассивный доход покрывает расходы на',
+  freedom_gap: 'Не хватает дохода в месяц',
+  freedom_free: 'Пассивный доход полностью покрывает расходы. Вы свободны!',
+  freedom_from_year: 'Взять среднее за год',
+
+  goals_hint: 'Запишите до 12 главных мечт и целей.',
+  goal_title: 'Цель',
+  goal_title_ph: 'Например: погасить долг',
+  goal_area: 'Сфера',
+  area_personal: 'Личное',
+  area_family: 'Семья',
+  area_business: 'Работа и бизнес',
+  goal_sum: 'Сумма',
+  goal_month: 'В каком месяце',
+  goal_abc: 'Важность: A самая важная',
+  goal_progress: 'Выполнено',
+  goal_done: 'Выполнено',
+  goal_undo: 'Вернуть',
+  goal_add: 'Добавить цель',
+  goal_total: 'Общая сумма',
+  goal_count: 'Число целей',
+  goal_done_count: 'Выполнено целей',
+  goal_avg: 'Средний прогресс',
+  goals_empty: 'Цели не добавлены',
+  no_month: 'Не указан',
+
+  wheel_hint: 'Оцените каждую сферу от 1 до 10. Красный 1–4, жёлтый 5–7, зелёный 8–10.',
+  wheel_avg: 'Средняя оценка',
+  wheel_low: 'Самые слабые сферы',
+  wheel_health: 'Здоровье',
+  wheel_family: 'Семья',
+  wheel_relatives: 'Родственники',
+  wheel_network: 'Связи',
+  wheel_money: 'Деньги и финансы',
+  wheel_knowledge: 'Знания и опыт',
+  wheel_spirit: 'Духовность и творчество',
+  wheel_mind: 'Душевное состояние',
+  wheel_unrated: 'Не оценено',
+
+  error_years: 'Число лет должно быть целым от 1 до 60.',
+  error_yield: 'Доходность должна быть больше 0.',
+  error_name: 'Введите название (до 30–60 символов).',
+  error_too_many: 'Слишком много записей.',
+  error_size: 'Слишком большой объём данных.',
+
+  onb_hello: 'Здравствуйте',
+  onb_welcome_text: 'ESAPLY — ваш личный помощник для учёта доходов и расходов. Вы увидите, куда уходят деньги, и узнаете, сколько откладывать на инвестиции и саморазвитие.',
+  onb_privacy: 'Ваши данные видите только вы: они хранятся в вашем аккаунте Telegram.',
+  onb_start: 'Начнём',
+  onb_next: 'Далее',
+  onb_skip: 'Пропустить',
+  onb_done: 'Готово, начинаем',
+  onb_income_title: 'Какой у вас доход в месяц?',
+  onb_income_text: 'Впишите зарплату, которую получаете каждый месяц. Она запомнится и в следующих месяцах добавится одним нажатием.',
+  onb_income_label: 'Зарплата',
+  onb_tour_title: 'Что и куда записывается',
+  tour_add_t: 'Добавить расход',
+  tour_add_d: 'Нажмите «+» внизу. Например: еда 25 000 — «Повседневные расходы», оплата электричества 180 000 — «Расходы на дом».',
+  tour_plan_t: 'Распределение',
+  tour_plan_d: 'На главной в «Распределении» видно, какая часть дохода должна идти на инвестиции, саморазвитие и накопления.',
+  tour_report_t: 'Отчёт',
+  tour_report_d: 'Видно, куда уходят деньги по месяцам и годам, и средний расход в день.',
+  tour_tools_t: 'Инструменты',
+  tour_tools_d: 'Резервный фонд, выход из долгов, цели, колесо баланса и другое.',
+  cat_hint_salary: 'Зарплата, которую получаете каждый месяц.',
+  cat_hint_other_income: 'Дополнительный доход: подарок, подработка.',
+  cat_hint_daily: 'Еда, такси, чай-кофе, мелкие покупки.',
+  cat_hint_home: 'Аренда, электричество, газ, вода, интернет.',
+  cat_hint_credit: 'Платежи по кредитам и рассрочкам.',
+  cat_hint_events: 'Свадьба, день рождения, приглашения, подарки.',
+  cat_hint_growth: 'Книги, курсы, обучение, знания.',
+  cat_hint_charity: 'Милостыня, помощь, подарки.',
+  cat_hint_fuel: 'Бензин, метан, дизель для машины.',
+  cat_hint_car: 'Ремонт машины, запчасти, техосмотр.',
+  cat_hint_repair: 'Ремонт дома: стройматериалы, работа мастера.',
+  cat_hint_travel: 'Поездки, дорога, гостиница, отдых.',
+  cat_hint_other: 'Расходы, не вошедшие в другие категории.',
+  usual_add: 'Добавить зарплату',
+  usual_hint: 'В этом месяце зарплата не внесена.',
+  settings_usual: 'Моя зарплата',
+  settings_usual_hint: 'Чтобы добавлять каждый месяц одним нажатием.',
+  settings_tour: 'Посмотреть знакомство ещё раз',
+  settings_export: 'Экспорт в CSV',
+  export_hint: 'Получить все записи файлом или скопировать (для Excel, Google Sheets).',
+  export_make: 'Подготовить CSV',
+  export_download: 'Скачать',
+  export_copy: 'Скопировать',
+  export_copied: 'Скопировано',
+  export_empty: 'Нет записей для экспорта.',
+  csv_date: 'Дата',
+  csv_type: 'Тип',
+  csv_category: 'Категория',
+  csv_amount: 'Сумма',
+  csv_note: 'Заметка',
+};
+
+return { ru };
+})();
+const __uz = (() => {
+// Oʻzbek tili (lotin). Kalitlar kaa-latn.js bilan bir xil (tests/i18n.test.mjs tekshiradi).
+const uz = {
+  appName: 'ESAPLY',
+  splash_signature: 'BY NUR.KELJANOV',
+  currency_code: 'UZS',
+
+  nav_home: 'Bosh sahifa',
+  nav_operations: 'Amallar',
+  nav_add: 'Qoʻshish',
+  nav_report: 'Hisobot',
+  nav_settings: 'Sozlamalar',
+  nav_back: 'Orqaga',
+
+  type_all: 'Hammasi',
+  type_income: 'Daromad',
+  type_expense: 'Xarajat',
+
+  cat_salary: 'Oylik',
+  cat_other_income: 'Boshqa daromad',
+  cat_daily: 'Kundalik xarajatlar',
+  cat_home: 'Uy xarajatlari',
+  cat_credit: 'Kredit toʻlovi',
+  cat_events: 'Toʻy, marosim va taklifnomalar',
+  cat_growth: 'Oʻzini rivojlantirish',
+  cat_charity: 'Sadaqa va sovgʻalar',
+  cat_fuel: 'Benzin va metan',
+  cat_car: 'Mashina taʼmiri',
+  cat_repair: 'Uy taʼmiri',
+  cat_travel: 'Sayohat va dam olish',
+  cat_other: 'Boshqa',
+
+  month_1: 'Yanvar',
+  month_2: 'Fevral',
+  month_3: 'Mart',
+  month_4: 'Aprel',
+  month_5: 'May',
+  month_6: 'Iyun',
+  month_7: 'Iyul',
+  month_8: 'Avgust',
+  month_9: 'Sentabr',
+  month_10: 'Oktabr',
+  month_11: 'Noyabr',
+  month_12: 'Dekabr',
+  month_prev: 'Oldingi oy',
+  month_next: 'Keyingi oy',
+
+  dash_total_balance: 'Umumiy balans',
+  dash_balance_hint: 'Daromad − xarajat − jamgʻarma',
+  dash_month_income: 'Oylik daromad',
+  dash_month_expense: 'Oylik xarajat',
+  dash_savings: 'Jamgʻarmaga ajratildi',
+  dash_credit: 'Kredit toʻlovi',
+  quick_add_income: 'Daromad qoʻshish',
+  quick_add_expense: 'Xarajat qoʻshish',
+  quick_view_report: 'Hisobotni koʻrish',
+
+  add_income_title: 'Daromad qoʻshish',
+  add_expense_title: 'Xarajat qoʻshish',
+  edit_title: 'Yozuvni oʻzgartirish',
+  field_amount: 'Summa',
+  field_date: 'Sana',
+  field_category: 'Kategoriya',
+  field_note: 'Izoh',
+  note_placeholder: 'Izoh (majburiy emas)',
+
+  btn_save: 'Saqlash',
+  btn_cancel: 'Bekor qilish',
+  btn_edit: 'Oʻzgartirish',
+  btn_delete: 'Oʻchirish',
+  btn_retry: 'Qayta urinish',
+  confirm_delete_title: 'Yozuvni oʻchirish',
+  confirm_delete: 'Bu yozuvni oʻchirmoqchimisiz?',
+
+  ops_title: 'Amallar',
+
+  savings_title: 'Jamgʻarma',
+  savings_mode: 'Rejim',
+  savings_percent: 'Foiz',
+  savings_fixed: 'Qatʼiy summa',
+  savings_percent_label: 'Foiz (0–100)',
+  savings_amount_label: 'Oylik summa',
+  savings_calculated: 'Oyiga ajratiladigan summa',
+  savings_based_on: 'Tanlangan oydagi daromadga qarab hisoblandi',
+  savings_note: 'Bu hisobiy summa, bank hisobiga haqiqiy oʻtkazma emas.',
+  savings_warning: 'Ajratiladigan summa daromaddan katta. Hisobotda faqat daromad miqdori olinadi.',
+  savings_open: 'Jamgʻarmani sozlash',
+
+  report_title: 'Oylik hisobot',
+  report_income: 'Daromad',
+  report_expense: 'Xarajat',
+  report_credit_paid: 'Kreditga toʻlangan',
+  report_credit_plan: 'Rejalashtirilgan kredit',
+  report_savings: 'Jamgʻarmaga ajratilgan',
+  report_left: 'Qolgan balans',
+  report_by_category: 'Kategoriya boʻyicha xarajatlar',
+  report_negative_warning: 'Xarajat va jamgʻarma daromaddan oshib ketdi: qolgan balans manfiy.',
+
+  settings_title: 'Sozlamalar',
+  settings_language: 'Til',
+  settings_language_value: 'Oʻzbekcha',
+  settings_script: 'Alifbo',
+  settings_currency: 'Valyuta',
+  settings_savings: 'Jamgʻarma',
+  settings_monthly_credit: 'Oylik rejalashtirilgan kredit toʻlovi',
+  settings_credit_hint: 'Bu faqat reja. Haqiqiy toʻlovlar «Kredit toʻlovi» kategoriyasi bilan qoʻshiladi.',
+  lang_latn: 'Lotin',
+  lang_cyrl: 'Kirill',
+  storage_local: 'Telegramdan tashqarida: maʼlumot shu brauzerda saqlanadi.',
+
+  empty_title: 'Bu oyda yozuv yoʻq',
+  empty_hint: 'Daromad yoki xarajat qoʻshing.',
+  loading: 'Yuklanmoqda...',
+  saved: 'Saqlandi',
+  deleted: 'Oʻchirildi',
+  error_generic: 'Xatolik yuz berdi. Qayta urinib koʻring.',
+  error_storage: 'Maʼlumot saqlanmadi. Qayta urinib koʻring.',
+  error_load: 'Maʼlumot yuklanmadi.',
+  error_amount: 'Summa noldan katta boʻlishi kerak.',
+  error_amount_zero: 'Summa 0 yoki undan katta boʻlishi kerak.',
+  error_date: 'Sanani toʻgʻri kiriting.',
+  error_category: 'Kategoriyani tanlang.',
+  error_note: 'Izoh 200 belgidan uzun boʻlmasligi kerak.',
+  error_percent: 'Foiz 0 dan 100 gacha boʻlishi kerak.',
+  error_credit: 'Kredit summasi 0 yoki undan katta boʻlishi kerak.',
+
+  home_plan: 'Taqsimlash',
+  home_plan_hint: 'Daromad qanday boʻlinadi',
+  home_tools: 'Vositalar',
+  home_tools_hint: 'Zaxira, qarz, maqsad',
+  home_invest: 'Investitsiyaga ajratildi',
+  home_growth: 'Oʻzini rivojlantirishga',
+  home_growth_fact: 'Xarajat',
+
+  report_period_month: 'Oy',
+  report_period_year: 'Yil',
+  year_title: 'Yillik hisobot',
+  year_prev: 'Oldingi yil',
+  year_next: 'Keyingi yil',
+  year_income: 'Yillik daromad',
+  year_expense: 'Yillik xarajat',
+  year_savings: 'Jamgʻarmaga ajratilgan',
+  year_left: 'Yillik qolgan balans',
+  year_avg: 'Oyiga oʻrtacha xarajat',
+  year_top: 'Eng koʻp xarajat boʻlgan oy',
+  year_months: 'Oylar boʻyicha',
+  year_buckets: 'Xarajatlar boʻlimlar boʻyicha',
+  year_empty: 'Bu yilda yozuv yoʻq',
+  col_month: 'Oy',
+  col_income: 'Daromad',
+  col_expense: 'Xarajat',
+  col_left: 'Qoldiq',
+  col_unit_note: 'Summalar UZS da',
+
+  daily_title: 'Kunlar boʻyicha xarajat',
+  daily_avg: 'Kuniga oʻrtacha xarajat',
+  daily_top: 'Eng koʻp xarajat qilingan kun',
+  daily_year: 'Shu surʼatda kundalik xarajat bir yilda',
+  daily_hint: 'Kichik kundalik xarajatlar koʻpincha sezilmay ketadi. Ularni yozib boring.',
+
+  plan_title: 'Daromadni taqsimlash',
+  plan_intro: 'Daromadni boʻlimlarga boʻlib, har biriga qancha ajratish kerakligini koʻring.',
+  preset_family: '4 hisob (oila)',
+  preset_r503020: '50-30-20',
+  preset_r702010: '70-20-10',
+  preset_custom: 'Oʻz foizim',
+  preset_family_hint: 'Jamgʻarma 10, majburiy 50, qarz 20 gacha, rivojlanish 10, hayot 10 foiz.',
+  preset_r503020_hint: '50 foiz zarur, 30 foiz istak, 20 foiz jamgʻarma.',
+  preset_r702010_hint: '70 foiz xarajat, 20 foiz jamgʻarma va investitsiya, 10 foiz sadaqa va jamiyat uchun.',
+  preset_custom_hint: 'Foizlarni oʻzingiz yozing. Yigʻindi 100 boʻlishi kerak.',
+  bucket_save: 'Jamgʻarma va zaxira',
+  bucket_invest: 'Investitsiya',
+  bucket_needs: 'Majburiy xarajatlar',
+  bucket_debt: 'Qarz toʻlovlari',
+  bucket_growth: 'Oʻzini rivojlantirish',
+  bucket_life: 'Hayot va sadaqa',
+  bucket_save_hint: 'Birinchi boʻlib ajratiladi, qolganidan emas.',
+  bucket_invest_hint: 'Uzoq muddatli oʻsish uchun.',
+  bucket_needs_hint: 'Uy, oziq-ovqat, transport va toʻlovlar.',
+  bucket_debt_hint: 'Daromadning 30 foizidan oshmasligi kerak.',
+  bucket_growth_hint: 'Bilim, kitob, kurs, farzandlar taʼlimi.',
+  bucket_life_hint: 'Dam olish, sovgʻalar, toʻy-marosim, sadaqa.',
+  plan_col_plan: 'Reja',
+  plan_col_fact: 'Haqiqiy',
+  plan_sum: 'Foizlar yigʻindisi',
+  plan_over: 'Rejadan oshdi',
+  plan_inside: 'Reja doirasida',
+  plan_income_base: 'Tanlangan oydagi daromad',
+  plan_empty: 'Bu oyda daromad yoʻq. Summalarni koʻrish uchun daromad qoʻshing.',
+  plan_debt_warn: 'Qarz toʻlovlari daromadning 30 foizidan oshdi. Yangi qarz olmang.',
+  plan_note: 'Jamgʻarma va investitsiya summalari hisob uchun ajratiladi, ular qolgan balansdan ayriladi. Saqlaganda jamgʻarma foizi (jamgʻarma + investitsiya) yangilanadi.',
+  error_plan_sum: 'Foizlar yigʻindisi 100 boʻlishi kerak.',
+
+  tools_title: 'Vositalar',
+  tools_back: 'Vositalarga qaytish',
+  tool_level: 'Moliyaviy bosqichingiz',
+  tool_level_hint: '7 bosqichli piramida',
+  tool_reserve: 'Xavfsizlik zaxirasi',
+  tool_reserve_hint: '1, 3 va 6 oylik zaxira',
+  tool_debt: 'Qarzdan chiqish rejasi',
+  tool_debt_hint: 'Necha oyda qutulasiz',
+  tool_child: 'Farzand kelajagi',
+  tool_child_hint: 'Taʼlim, uy, toʻy uchun',
+  tool_freedom: 'Erkinlik soni',
+  tool_freedom_hint: 'Qancha kapital kerak',
+  tool_goals: 'Maqsadlarim',
+  tool_goals_hint: 'Orzu va rejalar',
+  tool_wheel: 'Hayot balansi',
+  tool_wheel_hint: '8 soha boʻyicha baho',
+  unit_month: 'oy',
+  unit_day: 'kun',
+  pace_spent: 'Daromadning sarflangan ulushi',
+  pace_per_day: 'Kuniga sarflash mumkin',
+  unit_year: 'yil',
+
+  level_note: 'Bu taxminiy baho. U yozuvlaringiz, zaxira, qarz va passiv daromadga asoslanadi.',
+  level_current: 'Hozirgi bosqich',
+  level_nodata: 'Bosqichni aniqlash uchun shu oyning daromad va xarajatlarini kiriting.',
+  level_1: 'Qarzdorlik',
+  level_2: 'Xavfsizlik',
+  level_3: 'Barqarorlik',
+  level_4: 'Qulaylik',
+  level_5: 'Farovonlik',
+  level_6: 'Mustaqillik',
+  level_7: 'Erkinlik',
+  level_1_tip: 'Xarajat daromaddan katta yoki qarz toʻlovi 30 foizdan yuqori. Qarzlar roʻyxatini tuzing, xarajatni kamaytiring, daromadni oshiring.',
+  level_2_tip: 'Daromadning 10–20 foizini alohida hisobga jamlang va 3 oylik majburiy xarajatga teng zaxira yigʻing.',
+  level_3_tip: 'Jamgʻarmani kamida daromadning 10 foiziga yetkazing va oylik hisobotni muntazam yuriting.',
+  level_4_tip: 'Dam olish, salomatlik va taʼlimga qiynalmay sarflang. Investitsiyani boshlang, passiv daromad yarating.',
+  level_5_tip: 'Kapital jamlab, passiv daromadni majburiy xarajatlarga yetkazing.',
+  level_6_tip: 'Passiv daromad majburiy xarajatlarni qoplaydi. Endi barcha xarajatni qoplashga intiling.',
+  level_7_tip: 'Passiv daromad barcha xarajatni qoplaydi. Maqsadlaringiz yoʻlida erkin yashang.',
+
+  reserve_needs: 'Oylik majburiy xarajat',
+  reserve_saved: 'Hozir yigʻilgan zaxira',
+  reserve_from_month: 'Shu oydagi majburiy xarajatdan olish',
+  reserve_covered: 'Zaxira necha oyga yetadi',
+  reserve_target: 'Maqsad',
+  reserve_reached: 'Erishildi',
+  reserve_remaining: 'Keyingi maqsadgacha',
+  reserve_done: 'Uch bosqich ham bajarildi.',
+  reserve_progress: 'Olti oylikkacha',
+  reserve_tip: 'Alohida karta yoki hisob oching va birinchi summani bugun oʻtkazing.',
+
+  debt_list: 'Qarzlarim',
+  debt_add: 'Qarz qoʻshish',
+  debt_name: 'Nomi (masalan: bank)',
+  debt_amount: 'Qolgan summa',
+  debt_rate: 'Yillik foiz',
+  debt_monthly: 'Oylik toʻlov',
+  debt_extra: 'Qoʻshimcha oylik summa',
+  debt_method: 'Toʻlash usuli',
+  debt_snowball: 'Eng kichigidan boshlash',
+  debt_avalanche: 'Foizi yuqorisidan',
+  debt_total: 'Jami qarz',
+  debt_total_monthly: 'Oylik toʻlovlar yigʻindisi',
+  debt_share: 'Daromaddagi ulushi',
+  debt_free_in: 'Qarzdan qutulish',
+  debt_never: 'Bu toʻlov bilan qarz yopilmaydi. Toʻlovni oshiring.',
+  debt_interest: 'Jami foiz toʻlovi',
+  debt_saving: 'Qoʻshimcha toʻlov foizdan tejaydi',
+  debt_order: 'Yopilish tartibi',
+  debt_empty: 'Qarz qoʻshilmagan',
+  debt_rules: 'Qoidalar: qarz toʻlovi daromadning 30 foizidan oshmasin. Katta xariddan oldin 48 soat kuting. Yangi kredit va muddatli toʻlov bilan xarid qilmang.',
+  debt_min_only: 'Faqat minimal toʻlov bilan',
+
+  child_sum: 'Kerakli summa',
+  child_years: 'Necha yildan keyin',
+  child_monthly: 'Har oy jamgʻarish kerak',
+  child_months: 'Oylar soni',
+  child_formula: 'Summa ÷ qolgan oylar soni = oylik jamgʻarma',
+  child_hint: 'Taʼlim, uy yoki toʻy uchun.',
+
+  freedom_expense: 'Oylik xarajatingiz',
+  freedom_passive: 'Oylik passiv daromad',
+  freedom_yield: 'Yillik foyda foizi',
+  freedom_capital: 'Kerakli kapital',
+  freedom_rule: '4 foiz qoidasi (yillik xarajat x 25)',
+  freedom_share: 'Passiv daromad xarajatni qoplaydi',
+  freedom_gap: 'Yetmayotgan oylik daromad',
+  freedom_free: 'Passiv daromad xarajatlarni toʻliq qoplaydi. Siz erkinsiz!',
+  freedom_from_year: 'Yillik oʻrtachadan olish',
+
+  goals_hint: '12 tagacha asosiy orzu va maqsad yozing.',
+  goal_title: 'Maqsad',
+  goal_title_ph: 'Masalan: qarzni yopish',
+  goal_area: 'Sohasi',
+  area_personal: 'Shaxsiy',
+  area_family: 'Oilaviy',
+  area_business: 'Ish va biznes',
+  goal_sum: 'Summa',
+  goal_month: 'Qaysi oyda',
+  goal_abc: 'Muhimligi: A eng muhim',
+  goal_progress: 'Bajarilishi',
+  goal_done: 'Bajarildi',
+  goal_undo: 'Qaytarish',
+  goal_add: 'Maqsad qoʻshish',
+  goal_total: 'Jami summa',
+  goal_count: 'Maqsadlar soni',
+  goal_done_count: 'Bajarilgani',
+  goal_avg: 'Oʻrtacha bajarilish',
+  goals_empty: 'Maqsad qoʻshilmagan',
+  no_month: 'Belgilanmagan',
+
+  wheel_hint: 'Har bir sohani 1 dan 10 gacha baholang. Qizil 1–4, sariq 5–7, yashil 8–10.',
+  wheel_avg: 'Oʻrtacha baho',
+  wheel_low: 'Eng past sohalar',
+  wheel_health: 'Salomatlik',
+  wheel_family: 'Oila',
+  wheel_relatives: 'Qarindoshlar',
+  wheel_network: 'Tanishlar',
+  wheel_money: 'Pul va moliya',
+  wheel_knowledge: 'Bilim va tajriba',
+  wheel_spirit: 'Ibodat va ijodkorlik',
+  wheel_mind: 'Ruhiy holat',
+  wheel_unrated: 'Baholanmagan',
+
+  error_years: 'Yillar soni 1 dan 60 gacha butun son boʻlishi kerak.',
+  error_yield: 'Foyda foizi 0 dan katta boʻlishi kerak.',
+  error_name: 'Nomini yozing (30–60 belgigacha).',
+  error_too_many: 'Yozuvlar soni chegaradan oshib ketdi.',
+  error_size: 'Maʼlumot hajmi chegaradan oshib ketdi.',
+
+  onb_hello: 'Assalomu alaykum',
+  onb_welcome_text: 'ESAPLY — daromad va xarajatlaringizni hisoblaydigan shaxsiy yordamchingiz. Pulingiz qayerga ketayotganini koʻrasiz, investitsiya va oʻzini rivojlantirishga qancha ajratish kerakligini bilasiz.',
+  onb_privacy: 'Maʼlumotlaringizni faqat siz koʻrasiz: ular Telegram akkauntingizda saqlanadi.',
+  onb_start: 'Boshlaymiz',
+  onb_next: 'Davom etish',
+  onb_skip: 'Oʻtkazib yuborish',
+  onb_done: 'Tayyor, boshlaymiz',
+  onb_income_title: 'Oylik daromadingiz qancha?',
+  onb_income_text: 'Har oy oladigan oyligingizni yozing. U eslab qolinadi va keyingi oylarda bir bosish bilan qoʻshiladi.',
+  onb_income_label: 'Oylik',
+  onb_tour_title: 'Qayerga nima yoziladi',
+  tour_add_t: 'Xarajat qoʻshish',
+  tour_add_d: 'Pastdagi «+» tugmasini bosing. Masalan: ovqat 25 000 — «Kundalik xarajatlar», elektr toʻlovi 180 000 — «Uy xarajatlari».',
+  tour_plan_t: 'Taqsimlash',
+  tour_plan_d: 'Bosh sahifadagi «Taqsimlash»da daromadning qancha qismi investitsiya, oʻzini rivojlantirish va jamgʻarmaga ketishi kerakligi koʻrinadi.',
+  tour_report_t: 'Hisobot',
+  tour_report_d: 'Oy va yil boʻyicha pul qayerga ketganini, kuniga oʻrtacha xarajatni koʻrasiz.',
+  tour_tools_t: 'Vositalar',
+  tour_tools_d: 'Xavfsizlik zaxirasi, qarzdan chiqish, maqsadlar, hayot balansi va boshqalar.',
+  cat_hint_salary: 'Har oy oladigan oylik.',
+  cat_hint_other_income: 'Qoʻshimcha daromad: sovgʻa, qoʻshimcha ish.',
+  cat_hint_daily: 'Ovqat, taksi, choy-qahva, mayda xaridlar.',
+  cat_hint_home: 'Uy ijarasi, elektr, gaz, suv, internet.',
+  cat_hint_credit: 'Kredit va muddatli toʻlov toʻlovlari.',
+  cat_hint_events: 'Toʻy, tugʻilgan kun, taklifnomalar, sovgʻalar.',
+  cat_hint_growth: 'Kitob, kurs, oʻqish, bilim.',
+  cat_hint_charity: 'Sadaqa, yordam, sovgʻa.',
+  cat_hint_fuel: 'Mashinaga benzin, metan, dizel.',
+  cat_hint_car: 'Mashina taʼmiri, ehtiyot qismlar, texnik koʻrik.',
+  cat_hint_repair: 'Uy taʼmiri: qurilish materiallari, usta haqi.',
+  cat_hint_travel: 'Sayohat, yoʻl haqi, mehmonxona, dam olish.',
+  cat_hint_other: 'Boshqa kategoriyaga kirmagan xarajatlar.',
+  usual_add: 'Oylikni qoʻshish',
+  usual_hint: 'Bu oyda oylik kiritilmagan.',
+  settings_usual: 'Oylik daromadim',
+  settings_usual_hint: 'Har oy bir bosish bilan qoʻshish uchun.',
+  settings_tour: 'Tanishuvni qayta koʻrish',
+  settings_export: 'CSV ga eksport',
+  export_hint: 'Barcha yozuvlarni fayl sifatida olish yoki nusxalash (Excel, Google Sheets uchun).',
+  export_make: 'CSV tayyorlash',
+  export_download: 'Yuklab olish',
+  export_copy: 'Nusxalash',
+  export_copied: 'Nusxalandi',
+  export_empty: 'Eksport qilish uchun yozuv yoʻq.',
+  csv_date: 'Sana',
+  csv_type: 'Turi',
+  csv_category: 'Kategoriya',
+  csv_amount: 'Summa',
+  csv_note: 'Izoh',
+};
+
+return { uz };
 })();
 const __calc = (() => {
 // ESAPLY: esap-kitap logikası. Barlıq summalar BigInt (tiyin = summa x 100) menen esaplanadı,
@@ -1180,7 +1940,7 @@ function monthlyReport(txs, settings, month) {
 }
 
 const DEFAULT_SETTINGS = Object.freeze({
-  savingsMode: 'percent', savingsPercent: '10', savingsAmount: '0', monthlyCredit: '0', script: 'latn', plan: null,
+  savingsMode: 'percent', savingsPercent: '10', savingsAmount: '0', monthlyCredit: '0', script: 'latn', lang: 'kaa', plan: null,
   usualIncome: '0', onboarded: false,
 });
 
@@ -1191,6 +1951,7 @@ function validateSettings(s) {
   if (parseAmount(s.savingsAmount, { allowZero: true }) === null) errors.push('error_amount_zero');
   if (parseAmount(s.monthlyCredit, { allowZero: true }) === null) errors.push('error_credit');
   if (!['latn', 'cyrl'].includes(s.script)) errors.push('error_generic');
+  if (!['kaa', 'ru', 'uz'].includes(s.lang)) errors.push('error_generic');
   if (s.plan !== null && s.plan !== undefined) errors.push(...validatePlan(s.plan));
   if (parseAmount(s.usualIncome, { allowZero: true }) === null) errors.push('error_amount_zero');
   if (typeof s.onboarded !== 'boolean') errors.push('error_generic');
@@ -1766,8 +2527,13 @@ const {
 const { Store, pickBackend } = __store;
 const { latn } = __kaa_latn;
 const { cyrl } = __kaa_cyrl;
+const { ru } = __ru;
+const { uz } = __uz;
 
 const DICTS = { latn, cyrl };
+const LANGS = ['kaa', 'ru', 'uz'];
+const LANG_NAMES = { kaa: 'Qaraqalpaq', ru: 'Русский', uz: 'Oʻzbek' };
+const dictFor = (lang, script) => (lang === 'ru' ? ru : lang === 'uz' ? uz : DICTS[script] || latn);
 const tg = window.Telegram?.WebApp;
 let store = null;
 let dict = latn;
@@ -1796,6 +2562,7 @@ const state = {
   plan: null,
   planErrors: [],
   onb: null,
+  langOverride: null,
   csv: null,
   replay: false,
   onbErrors: [],
@@ -1810,6 +2577,24 @@ const canonPct = (v) => String(v).trim().replace(',', '.');
 /* ---------------- kómekshi funkciyalar ---------------- */
 
 const money = (c) => `${formatMoney(c)} <span class="unit">${esc(t('currency_code'))}</span>`;
+const currentLang = () => state.langOverride ?? store?.settings?.lang ?? 'kaa';
+function applyLang() {
+  dict = dictFor(currentLang(), store?.settings?.script ?? 'latn');
+  document.documentElement.lang = currentLang();
+}
+
+const FLAGS = {
+  kaa: `<svg viewBox="0 0 250 125" aria-hidden="true"><rect width="250" height="125" fill="#008FB8"/><rect y="43" width="250" height="39" fill="#fff"/><rect y="44" width="250" height="37" fill="#DB2017"/><rect y="46.5" width="250" height="32" fill="#F7BE24"/><rect y="79" width="250" height="1" fill="#fff"/><rect y="82" width="250" height="43" fill="#1A9D37"/><circle cx="31" cy="21" r="11" fill="#fff"/><circle cx="35" cy="21" r="9.5" fill="#008FB8"/><g fill="#fff"><circle cx="62" cy="14" r="3"/><circle cx="72" cy="14" r="3"/><circle cx="57" cy="26" r="3"/><circle cx="67" cy="26" r="3"/><circle cx="77" cy="26" r="3"/></g></svg>`,
+  ru: `<svg viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#fff"/><rect y="2" width="9" height="4" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg>`,
+  uz: `<svg viewBox="0 0 250 125" aria-hidden="true"><rect width="250" height="125" fill="#1EB53A"/><rect width="250" height="62" fill="#0099B5"/><rect y="42" width="250" height="42" fill="#fff"/><rect y="40" width="250" height="3" fill="#CE1126"/><rect y="82" width="250" height="3" fill="#CE1126"/><circle cx="36" cy="21" r="14" fill="#fff"/><circle cx="42" cy="21" r="12" fill="#0099B5"/><g fill="#fff"><circle cx="70" cy="10" r="3"/><circle cx="82" cy="10" r="3"/><circle cx="94" cy="10" r="3"/><circle cx="76" cy="22" r="3"/><circle cx="88" cy="22" r="3"/><circle cx="100" cy="22" r="3"/></g></svg>`,
+};
+
+function langPicker() {
+  return `<div class="langs" role="group" aria-label="${esc(t('settings_language'))}">${LANGS.map((l) => `
+    <button type="button" class="lang" data-act="lang" data-l="${l}" aria-pressed="${currentLang() === l}" data-testid="lang-${l}">
+      <span class="flag">${FLAGS[l]}</span><span>${esc(LANG_NAMES[l])}</span></button>`).join('')}</div>`;
+}
+
 const monthLabel = (m) => `${t('month_' + Number(m.slice(5)))} ${m.slice(0, 4)}`;
 const dateLabel = (d) => `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}`;
 const catsOf = (type) => (type === 'income' ? INCOME_CATS : EXPENSE_CATS);
@@ -2140,14 +2925,15 @@ function viewSettings() {
   return `
     <h1>${esc(t('settings_title'))}</h1>
     <section class="panel">
-      <div class="rep-row"><span>${esc(t('settings_language'))}</span><b>${esc(t('settings_language_value'))}</b></div>
       <div class="rep-row"><span>${esc(t('settings_currency'))}</span><b>${esc(t('currency_code'))}</b></div>
     </section>
-    <h2>${esc(t('settings_script'))}</h2>
+    <h2>${esc(t('settings_language'))}</h2>
+    ${langPicker()}
+    ${currentLang() === 'kaa' ? `<h2>${esc(t('settings_script'))}</h2>
     <div class="seg" role="group" aria-label="${esc(t('settings_script'))}">
       <button type="button" data-act="script" data-s="latn" aria-pressed="${s.script === 'latn'}">${esc(t('lang_latn'))}</button>
       <button type="button" data-act="script" data-s="cyrl" aria-pressed="${s.script === 'cyrl'}">${esc(t('lang_cyrl'))}</button>
-    </div>
+    </div>` : ''}
     <h2>${esc(t('settings_savings'))}</h2>
     <button class="panel card" data-act="go-savings">
       <div class="rep-row"><span>${esc(t('savings_open'))}</span><b>${esc(sv)}</b></div>
@@ -2524,6 +3310,7 @@ function viewOnboarding() {
   if (step === 0) {
     const name = userName();
     body = `
+      ${langPicker()}
       <h1 class="onb-h" data-testid="onb-hello">${esc(t('onb_hello'))}${name ? ', ' + esc(name) : ''}!</h1>
       <p class="onb-p">${esc(t('onb_welcome_text'))}</p>
       <div class="note-box">${esc(t('onb_privacy'))}</div>
@@ -2553,7 +3340,7 @@ function viewOnboarding() {
 async function finishOnboarding() {
   state.onb = 'off';
   state.replay = false;
-  try { await store.saveSettings({ onboarded: true }); } catch { /* keyingi jolı qaytadan soraydı */ }
+  try { await store.saveSettings({ onboarded: true, lang: currentLang() }); state.langOverride = null; } catch { /* keyingi jolı qaytadan soraydı */ }
   go('home');
 }
 
@@ -2747,12 +3534,25 @@ async function saveUsual() {
   } catch { state.busy = false; state.creditErrors = ['error_storage']; render(); }
 }
 
+async function setLang(l) {
+  if (!LANGS.includes(l) || currentLang() === l) return;
+  state.langOverride = l;
+  applyLang();
+  state.csv = null;
+  render();
+  try {
+    await store.saveSettings({ lang: l });
+    state.langOverride = null;
+    try { localStorage.setItem('esaply_lang', l); } catch { /* ruxsat joq */ }
+  } catch { toast(t('error_storage'), true); }
+}
+
 async function setScript(s) {
   if (store.settings.script === s) return;
   try {
     await store.saveSettings({ script: s });
     try { localStorage.setItem('esaply_script', s); } catch { /* ruxsat joq */ }
-    dict = DICTS[s];
+    applyLang();
     state.csv = null;
     render();
   } catch { toast(t('error_storage'), true); }
@@ -2827,6 +3627,7 @@ document.addEventListener('click', (e) => {
     case 'cancel-edit': state.form = null; go('ops'); break;
     case 'sv-mode': state.savings.mode = el.dataset.m; state.savingsErrors = []; render(); break;
     case 'script': setScript(el.dataset.s); break;
+    case 'lang': setLang(el.dataset.l); break;
     case 'onb-next': state.onb = (state.onb ?? 0) + (state.replay && state.onb === 0 ? 2 : 1); render(); window.scrollTo(0, 0); break;
     case 'onb-skip': case 'onb-finish': finishOnboarding(); break;
     case 'onb-replay': state.onb = 0; state.replay = true; state.view = 'home'; render(); window.scrollTo(0, 0); break;
@@ -2925,12 +3726,19 @@ function initTelegram() {
 async function boot() {
   state.loadError = false;
   try {
-    const saved = (() => { try { return localStorage.getItem('esaply_script'); } catch { return null; } })();
-    if (saved === 'latn' || saved === 'cyrl') dict = DICTS[saved];
+    const ls = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+    const savedLang = ls('esaply_lang'); const savedScript = ls('esaply_script');
+    dict = dictFor(LANGS.includes(savedLang) ? savedLang : 'kaa', savedScript === 'cyrl' ? 'cyrl' : 'latn');
     store = new Store(pickBackend(window));
     await Promise.race([store.load(), sleep(10000).then(() => { throw new Error('timeout'); })]);
-    dict = DICTS[store.settings.script] || latn;
+    // birinshi kirgende Telegram tili boyınsha: ru -> Orıs, uz -> Ózbek
+    if (!store.settings.onboarded && store.allTx().length === 0 && !LANGS.includes(savedLang)) {
+      const code = String(tg?.initDataUnsafe?.user?.language_code || navigator.language || '').slice(0, 2).toLowerCase();
+      if (code === 'ru' || code === 'uz') state.langOverride = code;
+    }
+    applyLang();
     try { localStorage.setItem('esaply_script', store.settings.script); } catch { /* ruxsat joq */ }
+    try { if (state.langOverride === null) localStorage.setItem('esaply_lang', store.settings.lang); } catch { /* ruxsat joq */ }
   } catch {
     state.loadError = true;
     store = store || new Store(pickBackend(window));
