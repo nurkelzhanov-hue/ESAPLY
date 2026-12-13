@@ -672,6 +672,18 @@ const latn = {
   settings_usual: 'Aylıq dáramatım',
   settings_usual_hint: 'Hár ayda bir basıw menen qosıw ushın.',
   settings_tour: 'Tanıstırıwdı qaytadan kóriw',
+  settings_export: 'CSV ge eksport',
+  export_hint: 'Barlıq jazıwlardı fayl retinde alıw yamasa kóshirip alıw (Excel, Google Sheets ushın).',
+  export_make: 'CSV tayarlaw',
+  export_download: 'Júklep alıw',
+  export_copy: 'Kóshirip alıw',
+  export_copied: 'Kóshirildi',
+  export_empty: 'Eksport etiw ushın jazıw joq.',
+  csv_date: 'Sáne',
+  csv_type: 'Túri',
+  csv_category: 'Kategoriya',
+  csv_amount: 'Summa',
+  csv_note: 'Jazıw',
 };
 
 return { latn };
@@ -1010,6 +1022,18 @@ const cyrl = {
   settings_usual: 'Айлық дәраматым',
   settings_usual_hint: 'Ҳәр айда бир басыў менен қосыў ушын.',
   settings_tour: 'Таныстырыўды қайтадан көриў',
+  settings_export: 'ЦСВ ге экспорт',
+  export_hint: 'Барлық жазыўларды файл ретинде алыў ямаса көширип алыў (Ехцел, Гоогле Шеетс ушын).',
+  export_make: 'ЦСВ таярлаў',
+  export_download: 'Жүклеп алыў',
+  export_copy: 'Көширип алыў',
+  export_copied: 'Көширилди',
+  export_empty: 'Экспорт етиў ушын жазыў жоқ.',
+  csv_date: 'Сәне',
+  csv_type: 'Түри',
+  csv_category: 'Категория',
+  csv_amount: 'Сумма',
+  csv_note: 'Жазыў',
 };
 
 return { cyrl };
@@ -1446,7 +1470,26 @@ function spendingPace(report, month, today) {
   return { spentPct10, daysLeft, perDay };
 }
 
-return { INCOME_CATS, EXPENSE_CATS, MAX_NOTE, parseAmount, formatMoney, centsToString, parsePercent, isValidDate, monthOf, isValidMonth, shiftMonth, todayTashkent, validateTx, txInMonth, savingsAllocation, pct10, formatPct10, monthlyReport, DEFAULT_SETTINGS, validateSettings, PLAN_KEYS, PLAN_PRESETS, PRESET_NAMES, BUCKET_OF, DEBT_LIMIT_PCT10, hundredthsToStr, presetPlan, planSum, validatePlan, planReport, yearlyReport, daysInMonth, dailyBreakdown, reserveFund, childGoal, freedomNumber, debtPlan, pyramidLevel, GOAL_AREAS, WHEEL_SECTORS, MAX_GOALS, MAX_DEBTS, wheelColor, wheelAverage10, goalsSummary, DEFAULT_TOOLS, MAX_TOOLS_JSON, validateTools, spendingPace };
+/* ---------------- CSV eksport ---------------- */
+
+/** CSV kletkası: tırnaq/útir/jańa jol qorǵaladı; formula jiberiw (=,+,-,@) aldın alınadı. */
+function csvCell(v) {
+  let s = String(v ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return /[",\n\r;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+/** txs -> CSV tekst (UTF-8 BOM menen, Excel ushın). labels: {date,type,category,amount,note, typeOf(type), catOf(cat)} */
+function toCsv(txs, L) {
+  const rows = [...txs].sort((a, b) => a.date.localeCompare(b.date) || (a.createdAt ?? 0) - (b.createdAt ?? 0));
+  const lines = [[L.date, L.type, L.category, L.amount, L.note].map(csvCell).join(',')];
+  for (const t of rows) {
+    lines.push([t.date, L.typeOf(t.type), L.catOf(t.category), t.amount, t.note ?? ''].map(csvCell).join(','));
+  }
+  return '﻿' + lines.join('\r\n') + '\r\n';
+}
+
+return { INCOME_CATS, EXPENSE_CATS, MAX_NOTE, parseAmount, formatMoney, centsToString, parsePercent, isValidDate, monthOf, isValidMonth, shiftMonth, todayTashkent, validateTx, txInMonth, savingsAllocation, pct10, formatPct10, monthlyReport, DEFAULT_SETTINGS, validateSettings, PLAN_KEYS, PLAN_PRESETS, PRESET_NAMES, BUCKET_OF, DEBT_LIMIT_PCT10, hundredthsToStr, presetPlan, planSum, validatePlan, planReport, yearlyReport, daysInMonth, dailyBreakdown, reserveFund, childGoal, freedomNumber, debtPlan, pyramidLevel, GOAL_AREAS, WHEEL_SECTORS, MAX_GOALS, MAX_DEBTS, wheelColor, wheelAverage10, goalsSummary, DEFAULT_TOOLS, MAX_TOOLS_JSON, validateTools, spendingPace, csvCell, toCsv };
 })();
 const __store = (() => {
 // ESAPLY: saqlaw qatlamı.
@@ -1718,7 +1761,7 @@ const {
   todayTashkent, monthlyReport, savingsAllocation, centsToString, parsePercent, PLAN_KEYS, PRESET_NAMES,
   presetPlan, planSum, planReport, yearlyReport, dailyBreakdown, reserveFund, childGoal, freedomNumber,
   debtPlan, pyramidLevel, wheelColor, wheelAverage10, goalsSummary, hundredthsToStr, pct10, GOAL_AREAS,
-  WHEEL_SECTORS, MAX_GOALS, MAX_DEBTS, spendingPace,
+  WHEEL_SECTORS, MAX_GOALS, MAX_DEBTS, spendingPace, toCsv,
 } = __calc;
 const { Store, pickBackend } = __store;
 const { latn } = __kaa_latn;
@@ -1753,6 +1796,7 @@ const state = {
   plan: null,
   planErrors: [],
   onb: null,
+  csv: null,
   replay: false,
   onbErrors: [],
   onbAmount: '',
@@ -2119,6 +2163,16 @@ function viewSettings() {
       <button type="submit" class="btn block" ${state.busy ? 'disabled' : ''}>${esc(t('btn_save'))}</button>
     </form>
     <button type="button" class="btn secondary block" data-act="onb-replay" style="margin-top:12px">${esc(t('settings_tour'))}</button>
+    <h2>${esc(t('settings_export'))}</h2>
+    <section class="panel">
+      <p class="sub" style="margin:0 0 10px">${esc(t('export_hint'))}</p>
+      <button type="button" class="btn secondary block" data-act="csv-make" data-testid="csv-make">${esc(t('export_make'))}</button>
+      ${state.csv === '' ? `<p class="sub" style="margin-top:10px">${esc(t('export_empty'))}</p>` : ''}
+      ${state.csv ? `<textarea id="csv-text" readonly rows="6" data-testid="csv-text" style="margin-top:10px">${esc(state.csv)}</textarea>
+      <div class="row" style="margin-top:10px">
+        <button type="button" class="btn small" data-act="csv-download">${esc(t('export_download'))}</button>
+        <button type="button" class="btn secondary small" data-act="csv-copy">${esc(t('export_copy'))}</button></div>` : ''}
+    </section>
     <h2>${esc(t('settings_monthly_credit'))}</h2>
     <form id="creditform" class="panel" novalidate>
       <div class="field">
@@ -2661,6 +2715,25 @@ async function saveCredit() {
   } catch { state.busy = false; state.creditErrors = ['error_storage']; render(); }
 }
 
+function downloadCsv() {
+  try {
+    const blob = new Blob([state.csv], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `esaply-${todayTashkent()}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  } catch { toast(t('error_generic'), true); }
+}
+
+async function copyCsv() {
+  try { await navigator.clipboard.writeText(state.csv); toast(t('export_copied')); return; } catch { /* keyingi jol */ }
+  try {
+    const ta = $('#csv-text'); ta.focus(); ta.select();
+    if (document.execCommand('copy')) toast(t('export_copied')); else toast(t('error_generic'), true);
+  } catch { toast(t('error_generic'), true); }
+}
+
 async function saveUsual() {
   if (state.busy) return;
   const v = $('#s-usual').value.trim() || '0';
@@ -2680,6 +2753,7 @@ async function setScript(s) {
     await store.saveSettings({ script: s });
     try { localStorage.setItem('esaply_script', s); } catch { /* ruxsat joq */ }
     dict = DICTS[s];
+    state.csv = null;
     render();
   } catch { toast(t('error_storage'), true); }
 }
@@ -2757,6 +2831,16 @@ document.addEventListener('click', (e) => {
     case 'onb-skip': case 'onb-finish': finishOnboarding(); break;
     case 'onb-replay': state.onb = 0; state.replay = true; state.view = 'home'; render(); window.scrollTo(0, 0); break;
     case 'usual-add': addUsualIncome(); break;
+    case 'csv-make': {
+      const txs = store.allTx();
+      state.csv = txs.length ? toCsv(txs, {
+        date: t('csv_date'), type: t('csv_type'), category: t('csv_category'), amount: t('csv_amount'), note: t('csv_note'),
+        typeOf: (x) => t('type_' + x), catOf: (c) => t('cat_' + c),
+      }) : '';
+      render(); break;
+    }
+    case 'csv-download': downloadCsv(); break;
+    case 'csv-copy': copyCsv(); break;
     case 'period': state.period = el.dataset.p; render(); break;
     case 'year-prev': state.year -= 1; render(); break;
     case 'year-next': state.year += 1; render(); break;
